@@ -185,6 +185,32 @@
     .handover-tools{margin-top:1rem}
     .handover-tools .text-input{margin-top:0;background:var(--surface)}
 
+    /* ---------- Search ---------- */
+    .appbar-actions{display:flex;gap:.5rem;flex-shrink:0}
+    .search-entry{
+      width:100%;margin-top:.9rem;min-height:3.1rem;display:flex;align-items:center;gap:.65rem;
+      border:1px solid var(--border);border-radius:999px;background:var(--surface);
+      box-shadow:var(--shadow);padding:.65rem 1.1rem;text-align:left;color:var(--dim);font-size:.95rem;
+    }
+    .search-entry svg{width:1.25rem;height:1.25rem;flex-shrink:0;color:var(--accent)}
+    .search-box{
+      display:flex;align-items:center;gap:.6rem;border:1px solid var(--border);
+      border-radius:999px;background:var(--surface);box-shadow:var(--shadow);padding:.35rem .45rem .35rem 1.05rem;
+    }
+    .search-box:focus-within{border-color:var(--accent)}
+    .search-box>svg{width:1.3rem;height:1.3rem;flex-shrink:0;color:var(--accent)}
+    .search-input{flex:1;min-width:0;border:0;background:transparent;font-size:1.05rem;padding:.55rem 0;outline:none}
+    .search-input::placeholder{color:var(--dim)}
+    .search-clear{
+      width:2.4rem;height:2.4rem;flex-shrink:0;display:grid;place-items:center;
+      border:0;border-radius:50%;background:var(--surface-2);color:var(--dim);font-size:1.05rem;line-height:1;
+    }
+    .search-result-count{margin-top:.9rem;font-size:.9rem;color:var(--dim);line-height:1.65}
+    .search-group-head{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;margin-top:1.3rem}
+    .search-group-head h3{font-size:1rem;font-weight:800}
+    mark{background:color-mix(in srgb,var(--accent) 28%,transparent);color:inherit;border-radius:.2rem;padding:0 .08rem}
+    .flash-card{outline:3px solid color-mix(in srgb,var(--accent) 55%,transparent);outline-offset:2px}
+
     /* ---------- Lists ---------- */
     .list{list-style:none;margin:0;padding:0}
     .empty{
@@ -243,7 +269,10 @@
       <p class="date" id="todayDate"></p>
       <h1 id="appTitle">আজকের হিসাব</h1>
     </div>
-    <button class="icon-btn" type="button" data-nav="more" aria-label="ডেটা, ব্যাকআপ ও সেটিংস"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.8v2.6M12 18.6v2.6M2.8 12h2.6M18.6 12h2.6M5.5 5.5l1.8 1.8M16.7 16.7l1.8 1.8M18.5 5.5l-1.8 1.8M7.3 16.7l-1.8 1.8"/></svg></button>
+    <div class="appbar-actions">
+      <button class="icon-btn" type="button" data-nav="search" aria-label="Search — হিসাব খুঁজো"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20.5 20.5-4.6-4.6"/></svg></button>
+      <button class="icon-btn" type="button" data-nav="more" aria-label="ডেটা, ব্যাকআপ ও সেটিংস"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.8v2.6M12 18.6v2.6M2.8 12h2.6M18.6 12h2.6M5.5 5.5l1.8 1.8M16.7 16.7l1.8 1.8M18.5 5.5l-1.8 1.8M7.3 16.7l-1.8 1.8"/></svg></button>
+    </div>
   </header>
 
   <main>
@@ -265,6 +294,11 @@
         </div>
       </div>
     </div>
+
+    <button class="search-entry" type="button" data-nav="search">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20.5 20.5-4.6-4.6"/></svg>
+      <span>Search করো — খরচ, income, দেনা-পাওনা, কাকে কী দিলে</span>
+    </button>
 
 <form class="card" id="entryForm">
     <h2 id="entryFormTitle">নতুন খরচ লেখো</h2>
@@ -435,6 +469,21 @@
     <div id="handoverList"></div>
   </section>
 
+  <!-- ===== Search ===== -->
+  <section class="view" id="view-search" aria-label="Search — সব হিসাব খুঁজো" hidden>
+    <div class="page-head">
+      <p>নোট, ক্যাটাগরি, কার নাম, টাকার পরিমাণ বা তারিখ লিখলেই খরচ, income, দেনা-পাওনা আর কাকে-কী-দিলাম — সব হিসাব থেকে খুঁজে দেবে।</p>
+    </div>
+    <div class="search-box" role="search">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20.5 20.5-4.6-4.6"/></svg>
+      <label class="sr-only" for="searchInput">সব হিসাব খুঁজো</label>
+      <input class="search-input" id="searchInput" type="text" inputmode="search" placeholder="Search করো — যেমন: রিকশা, রহিম, 500, খাবার" autocomplete="off" enterkeyhint="search">
+      <button class="search-clear" id="searchClear" type="button" aria-label="Search মুছে ফেলো" hidden>✕</button>
+    </div>
+    <div class="chips" id="searchFilters" role="group" aria-label="কোন হিসাব খুঁজবে বেছে নাও"></div>
+    <div id="searchResults" aria-live="polite"></div>
+  </section>
+
   <!-- ===== রিপোর্ট ===== -->
   <section class="view" id="view-report" aria-label="রিপোর্ট ও ইতিহাস" hidden>
     <div class="page-head">
@@ -533,6 +582,8 @@
     confirmDeleteHandoverId:null,
     handoverFilter:"all",
     handoverSearch:"",
+    searchQuery:"",
+    searchFilter:"all",
     pendingImport:null
   };
 
@@ -906,7 +957,7 @@
         '<button type="button" class="secondary" data-action="cancel-payment">বাতিল</button></div></div>' : '';
       var confirm = ui.confirmDeleteLoanId === loan.id ?
         '<div class="confirm"><span>সত্যিই মুছে ফেলবে? ফেরতের হিসাবগুলোও মুছে যাবে।</span><button type="button" class="danger-btn" data-action="confirm-delete-loan" data-id="'+esc(loan.id)+'">হ্যাঁ, মুছো</button><button type="button" class="small-btn" data-action="cancel-delete-loan">না, থাকুক</button></div>' : '';
-      return '<li class="card loan-card '+(settled?"settled":"")+'"><div class="loan-top"><div style="min-width:0"><p class="loan-name">'+esc(loan.personName)+'</p><p class="loan-meta">'+meta+'</p></div><div class="remaining">'+right+'</div></div>' +
+      return '<li class="card loan-card '+(settled?"settled":"")+'" id="loan-'+esc(loan.id)+'"><div class="loan-top"><div style="min-width:0"><p class="loan-name">'+esc(loan.personName)+'</p><p class="loan-meta">'+meta+'</p></div><div class="remaining">'+right+'</div></div>' +
         '<p class="small muted" style="margin-top:.55rem">'+detail+'</p>'+progress+payments+paymentForm+
         '<div class="actions" style="margin-top:.8rem">' +
           (!settled ? '<button type="button" class="small-btn primary-small" data-action="open-payment" data-id="'+esc(loan.id)+'">'+(given?"ফেরত পেলাম":"ফেরত দিলাম")+'</button>' : '') +
@@ -1016,7 +1067,7 @@
         (h.note ? ' · ' + esc(h.note) : '');
       var confirm = ui.confirmDeleteHandoverId === h.id ?
         '<div class="confirm"><span>সত্যিই মুছে ফেলবে?</span><button type="button" class="danger-btn" data-action="confirm-delete-handover" data-id="'+esc(h.id)+'">হ্যাঁ, মুছো</button><button type="button" class="small-btn" data-action="cancel-delete-handover">না, থাকুক</button></div>' : '';
-      return '<li class="card loan-card '+(h.done?"settled":"")+'"><div class="loan-top"><div style="min-width:0"><p class="loan-name">'+esc(h.item)+'</p><p class="loan-meta"><span class="accent"><strong>'+meta.badge+'</strong></span></p></div><div class="remaining">'+status+(h.amountPaisa ? '<strong class="amount-line accent">'+formatTaka(h.amountPaisa)+'</strong>' : '')+'</div></div>' +
+      return '<li class="card loan-card '+(h.done?"settled":"")+'" id="handover-'+esc(h.id)+'"><div class="loan-top"><div style="min-width:0"><p class="loan-name">'+esc(h.item)+'</p><p class="loan-meta"><span class="accent"><strong>'+meta.badge+'</strong></span></p></div><div class="remaining">'+status+(h.amountPaisa ? '<strong class="amount-line accent">'+formatTaka(h.amountPaisa)+'</strong>' : '')+'</div></div>' +
         '<p class="small muted" style="margin-top:.55rem">'+detail+'</p>' +
         '<div class="actions" style="margin-top:.8rem">' +
           '<button type="button" class="small-btn'+(h.done?"":" primary-small")+'" data-action="toggle-handover-done" data-id="'+esc(h.id)+'">'+(h.done ? meta.reopenBtn : meta.doneBtn)+'</button>' +
@@ -1027,7 +1078,163 @@
   }
 
 
-  var VIEW_TITLES = {home:"আজকের হিসাব",loans:"দেনা-পাওনা",handover:"কাকে কী দিলাম",report:"রিপোর্ট",more:"আরও"};
+  /* ---------- Global search ---------- */
+  var BN_DIGITS = {"০":"0","১":"1","২":"2","৩":"3","৪":"4","৫":"5","৬":"6","৭":"7","৮":"8","৯":"9"};
+  function normalizeSearch(value){
+    return String(value == null ? "" : value).toLowerCase()
+      .replace(/[০-৯]/g,function(d){ return BN_DIGITS[d]; })
+      .replace(/[৳,]/g," ");
+  }
+  function searchTokens(query){
+    return normalizeSearch(query).split(/\s+/).filter(Boolean);
+  }
+  function matchesSearch(haystack, tokens){
+    var text = normalizeSearch(haystack);
+    return tokens.every(function(token){ return text.indexOf(token) !== -1; });
+  }
+  function highlightText(text, query){
+    var tokens = String(query || "").trim().split(/\s+/).filter(Boolean);
+    if(!tokens.length) return esc(text);
+    var pattern = tokens.map(function(t){ return t.replace(/[.*+?^${}()|[\]\\]/g,"\\$&"); }).join("|");
+    var parts;
+    try{ parts = String(text).split(new RegExp("("+pattern+")","gi")); }
+    catch(e){ return esc(text); }
+    return parts.map(function(part,index){
+      return index % 2 === 1 ? "<mark>"+esc(part)+"</mark>" : esc(part);
+    }).join("");
+  }
+  function entryHaystack(e){
+    return [e.note,e.category,e.kind === "income" ? "income আয়" : "খরচ",
+      amountText(e.amountPaisa),formatTaka(e.amountPaisa),
+      e.expenseDate,banglaDayShort(e.expenseDate),banglaDate(e.expenseDate)].join(" ");
+  }
+  function loanHaystack(loan){
+    var payments = loan.payments.map(function(p){
+      return p.note + " " + amountText(p.amountPaisa) + " " + p.paymentDate;
+    }).join(" ");
+    return [loan.personName,loan.note,loanBadge(loan),
+      loan.direction === "given" ? "পাওনা লোন দিলাম" : "দেনা লোন নিলাম",
+      amountText(loan.amountPaisa),formatTaka(loan.amountPaisa),
+      amountText(loanRemaining(loan)),formatTaka(loanRemaining(loan)),
+      loan.loanDate || "",loan.dueDate || "",
+      loan.loanDate ? banglaDayShort(loan.loanDate) : "",
+      loan.dueDate ? banglaDayShort(loan.dueDate) : "",payments].join(" ");
+  }
+  function handoverHaystack(h){
+    return [h.item,h.recipient,h.note,HANDOVER_META[h.type].badge,HANDOVER_META[h.type].label,
+      h.amountPaisa ? amountText(h.amountPaisa) + " " + formatTaka(h.amountPaisa) : "",
+      h.handoverDate,banglaDayShort(h.handoverDate),h.dueDate || "",
+      h.done ? "ফেরত শোধ তোলা হয়েছে" : "এখনো আছে বাইরে"].join(" ");
+  }
+  function searchEntryRow(e, query){
+    var title = e.note || e.category;
+    var meta = (e.kind === "income" ? "Income · " : "খরচ · ") +
+      (e.note ? e.category + " · " : "") + banglaDayShort(e.expenseDate);
+    var confirm = ui.confirmDeleteEntryId === e.id ?
+      '<div class="confirm"><span>সত্যিই মুছে ফেলবে?</span><button type="button" class="danger-btn" data-action="confirm-delete-entry" data-id="'+esc(e.id)+'">হ্যাঁ, মুছো</button><button type="button" class="small-btn" data-action="cancel-delete-entry">না, থাকুক</button></div>' : '';
+    return '<li class="history-item"><div class="history-main"><div class="history-copy"><p class="history-title">'+highlightText(title,query)+'</p><p class="tiny muted">'+highlightText(meta,query)+'</p></div>' +
+      '<p class="history-amount '+(e.kind==="income"?"accent":"")+'">'+(e.kind==="income"?"+":"")+formatTaka(e.amountPaisa)+'</p>' +
+      '<button type="button" class="small-btn" data-action="edit-entry" data-id="'+esc(e.id)+'" aria-label="'+esc(title)+' হিসাবটা ঠিক করো">ঠিক করো</button>' +
+      '<button type="button" class="small-btn danger-text" data-action="delete-entry" data-id="'+esc(e.id)+'" aria-label="'+esc(title)+' হিসাবটা মুছে ফেলো">মুছো</button></div>'+confirm+'</li>';
+  }
+  function searchLoanRow(loan, query){
+    var remaining = loanRemaining(loan), settled = remaining <= 0;
+    var given = loan.direction === "given";
+    var meta = loanBadge(loan) +
+      (loan.loanDate ? " · " + banglaDayShort(loan.loanDate) : " · আগের হিসাব") +
+      (loan.note ? " · " + loan.note : "") +
+      (settled ? " · শোধ হয়ে গেছে ✓" : "");
+    return '<li class="history-item"><div class="history-main"><div class="history-copy"><p class="history-title">'+highlightText(loan.personName,query)+'</p><p class="tiny muted">'+highlightText(meta,query)+'</p></div>' +
+      '<p class="history-amount '+(given?"accent":"warn")+'">'+formatTaka(settled ? loan.amountPaisa : remaining)+'</p>' +
+      '<button type="button" class="small-btn" data-action="goto-loan" data-id="'+esc(loan.id)+'">দেখো</button></div></li>';
+  }
+  function searchHandoverRow(h, query){
+    var meta = HANDOVER_META[h.type];
+    var detail = meta.badge + " · " + meta.toPrefix + ": " + h.recipient + " · " +
+      banglaDayShort(h.handoverDate) + (h.done ? " · " + meta.doneText + " ✓" : " · " + meta.openText) +
+      (h.note ? " · " + h.note : "");
+    return '<li class="history-item"><div class="history-main"><div class="history-copy"><p class="history-title">'+highlightText(h.item,query)+'</p><p class="tiny muted">'+highlightText(detail,query)+'</p></div>' +
+      (h.amountPaisa ? '<p class="history-amount accent">'+formatTaka(h.amountPaisa)+'</p>' : '') +
+      '<button type="button" class="small-btn" data-action="goto-handover" data-id="'+esc(h.id)+'">দেখো</button></div></li>';
+  }
+  function renderSearch(){
+    $("searchFilters").innerHTML = SEARCH_FILTERS.map(function(f){
+      return '<button type="button" class="chip" data-search-filter="'+f.key+'" aria-pressed="'+String(ui.searchFilter===f.key)+'">'+f.label+'</button>';
+    }).join("");
+    $("searchClear").hidden = !ui.searchQuery;
+
+    var query = ui.searchQuery.trim();
+    var tokens = searchTokens(query);
+    var filter = ui.searchFilter;
+    var totalRecords = state.entries.length + state.loans.length + state.handovers.length;
+    if(!totalRecords){
+      $("searchResults").innerHTML = '<p class="empty">এখনো কোনো হিসাব লেখা হয়নি। হোম থেকে প্রথম খরচ বা income-টা লিখলেই এখানে search করে পাওয়া যাবে।</p>';
+      return;
+    }
+
+    var entries = state.entries.slice().sort(function(a,b){
+      if(a.expenseDate !== b.expenseDate) return a.expenseDate < b.expenseDate ? 1 : -1;
+      return String(b.createdAt).localeCompare(String(a.createdAt));
+    });
+    var handovers = state.handovers.slice().sort(function(a,b){
+      if(a.done !== b.done) return a.done ? 1 : -1;
+      if(a.handoverDate !== b.handoverDate) return a.handoverDate < b.handoverDate ? 1 : -1;
+      return String(b.createdAt).localeCompare(String(a.createdAt));
+    });
+
+    var entryRows, loanRows, handoverRows;
+    if(tokens.length){
+      entryRows = (filter === "all" || filter === "entries") ? entries.filter(function(e){ return matchesSearch(entryHaystack(e),tokens); }) : [];
+      loanRows = (filter === "all" || filter === "loans") ? sortedLoans().filter(function(l){ return matchesSearch(loanHaystack(l),tokens); }) : [];
+      handoverRows = (filter === "all" || filter === "handovers") ? handovers.filter(function(h){ return matchesSearch(handoverHaystack(h),tokens); }) : [];
+    } else if(filter === "entries"){
+      entryRows = entries; loanRows = []; handoverRows = [];
+    } else if(filter === "loans"){
+      entryRows = []; loanRows = sortedLoans(); handoverRows = [];
+    } else if(filter === "handovers"){
+      entryRows = []; loanRows = []; handoverRows = handovers;
+    } else {
+      entryRows = entries.slice(0,5); loanRows = []; handoverRows = [];
+    }
+
+    var found = entryRows.length + loanRows.length + handoverRows.length;
+    var html = "";
+    if(tokens.length){
+      if(!found){
+        $("searchResults").innerHTML = '<p class="empty">“'+esc(query)+'” দিয়ে কিছু পাওয়া গেল না।<br>অন্য নামে বা পরিমাণে খুঁজে দেখো — যেমন শুধু নামটা, ক্যাটাগরিটা, নয়তো টাকার অঙ্কটা (বাংলা বা ইংরেজি, দুইভাবেই চলবে)।</p>';
+        return;
+      }
+      var expenseTotal = entryRows.filter(function(e){return e.kind==="expense";}).reduce(function(s,e){return s+e.amountPaisa;},0);
+      var incomeTotal = entryRows.filter(function(e){return e.kind==="income";}).reduce(function(s,e){return s+e.amountPaisa;},0);
+      html += '<p class="search-result-count"><strong>'+found+'টি</strong> হিসাব পাওয়া গেছে' +
+        (entryRows.length ? ' · মিলে যাওয়া খরচ '+formatTaka(expenseTotal) + (incomeTotal ? ' · income +'+formatTaka(incomeTotal) : '') : '') + '</p>';
+    } else if(filter === "all"){
+      html += '<p class="search-result-count">উপরে লিখলেই সব হিসাব থেকে খুঁজে দেবে। নিচে সাম্প্রতিক হিসাবগুলো রইল।</p>';
+    } else {
+      html += '<p class="search-result-count"><strong>'+found+'টি</strong> হিসাব আছে। উপরে লিখে ছেঁকে নিতে পারো।</p>';
+    }
+
+    var cap = 50;
+    function group(title, rows, rowFn){
+      if(!rows.length) return "";
+      var shown = rows.slice(0,cap);
+      return '<div class="search-group-head"><h3>'+title+'</h3><p class="small muted">'+rows.length+'টি</p></div>' +
+        '<ul class="list card history-card">' + shown.map(function(row){ return rowFn(row,query); }).join("") + '</ul>' +
+        (rows.length > cap ? '<p class="small muted" style="margin-top:.5rem">আরও '+(rows.length-cap)+'টি আছে — আরেকটু নির্দিষ্ট করে খুঁজলেই বাকিগুলোও আসবে।</p>' : '');
+    }
+    html += group(tokens.length || filter !== "all" ? "খরচ ও Income" : "সাম্প্রতিক হিসাব", entryRows, searchEntryRow);
+    html += group("দেনা-পাওনা", loanRows, searchLoanRow);
+    html += group("কাকে কী দিলাম", handoverRows, searchHandoverRow);
+    $("searchResults").innerHTML = html;
+  }
+
+  var SEARCH_FILTERS = [
+    {key:"all",label:"সব হিসাব"},
+    {key:"entries",label:"খরচ ও Income"},
+    {key:"loans",label:"দেনা-পাওনা"},
+    {key:"handovers",label:"কাকে কী দিলাম"}
+  ];
+  var VIEW_TITLES = {home:"আজকের হিসাব",loans:"দেনা-পাওনা",handover:"কাকে কী দিলাম",search:"Search — খুঁজো",report:"রিপোর্ট",more:"আরও"};
   function switchView(name){
     if(!VIEW_TITLES[name]) name = "home";
     Object.keys(VIEW_TITLES).forEach(function(key){
@@ -1039,6 +1246,9 @@
     });
     $("appTitle").textContent = VIEW_TITLES[name];
     window.scrollTo({top:0,behavior:"auto"});
+    if(name === "search"){
+      window.setTimeout(function(){ $("searchInput").focus(); },60);
+    }
   }
   function renderHomeShortcuts(){
     var receivable = 0, payable = 0;
@@ -1063,6 +1273,7 @@
     renderEntryFormMeta();
     renderLoans();
     renderHandovers();
+    renderSearch();
     renderMonth();
     renderHistory();
   }
@@ -1121,6 +1332,12 @@
       renderHandovers();
       return;
     }
+    var searchFilterBtn = event.target.closest("[data-search-filter]");
+    if(searchFilterBtn){
+      ui.searchFilter = searchFilterBtn.getAttribute("data-search-filter");
+      renderSearch();
+      return;
+    }
     var navBtn = event.target.closest("[data-nav]");
     if(navBtn){ switchView(navBtn.getAttribute("data-nav")); return; }
     var btn = event.target.closest("[data-action]");
@@ -1142,9 +1359,19 @@
       switchView("home");
       $("entryForm").scrollIntoView({behavior:"smooth",block:"start"});
     } else if(action === "delete-entry"){
-      ui.confirmDeleteEntryId = id; renderHistory();
+      ui.confirmDeleteEntryId = id; renderHistory(); renderSearch();
     } else if(action === "cancel-delete-entry"){
-      ui.confirmDeleteEntryId = null; renderHistory();
+      ui.confirmDeleteEntryId = null; renderHistory(); renderSearch();
+    } else if(action === "goto-loan" || action === "goto-handover"){
+      var isLoan = action === "goto-loan";
+      switchView(isLoan ? "loans" : "handover");
+      window.setTimeout(function(){
+        var card = document.getElementById((isLoan ? "loan-" : "handover-") + id);
+        if(!card) return;
+        card.scrollIntoView({behavior:"smooth",block:"center"});
+        card.classList.add("flash-card");
+        window.setTimeout(function(){ card.classList.remove("flash-card"); },1800);
+      },60);
     } else if(action === "confirm-delete-entry"){
       state.entries = state.entries.filter(function(e){return e.id!==id;});
       ui.confirmDeleteEntryId = null;
@@ -1345,6 +1572,16 @@
     ui.handoverSearch = event.target.value;
     renderHandovers();
   });
+  $("searchInput").addEventListener("input",function(event){
+    ui.searchQuery = event.target.value;
+    renderSearch();
+  });
+  $("searchClear").addEventListener("click",function(){
+    ui.searchQuery = "";
+    $("searchInput").value = "";
+    renderSearch();
+    $("searchInput").focus();
+  });
 
   $("handoverForm").addEventListener("submit",function(event){
     event.preventDefault();
@@ -1419,6 +1656,7 @@
           resetEntryForm(); resetLoanForm(); resetHandoverForm();
           setLoanFormOpen(false); setHandoverFormOpen(false);
           ui.handoverFilter = "all"; ui.handoverSearch = ""; $("handoverSearch").value = "";
+          ui.searchFilter = "all"; ui.searchQuery = ""; $("searchInput").value = "";
           saveState(); renderAll();
           $("backupSuccess").textContent = "ব্যাকআপ ফিরিয়ে আনা হয়েছে ✓";
           flash("backupSuccess");

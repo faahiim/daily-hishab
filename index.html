@@ -25,7 +25,8 @@
       --warn:#b45309; --warn-soft:#fdf3e3; --danger:#b91c1c;
       --radius:18px; --radius-sm:12px;
       --shadow:0 1px 2px rgba(22,33,26,.05),0 4px 16px rgba(22,33,26,.05);
-      --tabbar-h:64px;
+      --tabbar-h:62px;
+      --badge-clearance:0px;
     }
     @media (prefers-color-scheme:dark){
       :root{
@@ -37,6 +38,9 @@
         --shadow:none;
       }
     }
+    /* The Netlify-hosted copy gets a host badge pinned bottom-right;
+       reserve room under the floating tab bar only there (class set in JS). */
+    html.has-host-badge{--badge-clearance:3.6rem}
     *{box-sizing:border-box}
     [hidden]{display:none!important}
     html{scroll-behavior:smooth}
@@ -84,7 +88,7 @@
     .lang-toggle{display:flex;flex-shrink:0;padding:.2rem;border:1px solid var(--border);border-radius:999px;background:var(--surface)}
     .lang-toggle button{min-height:2.2rem;border:0;border-radius:999px;background:transparent;color:var(--dim);font-size:.82rem;font-weight:800;padding:.25rem .65rem}
     .lang-toggle button[aria-pressed="true"]{background:var(--accent);color:var(--on-accent)}
-    main{padding:.4rem 1.1rem calc(var(--tabbar-h) + 2.2rem + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+    main{padding:.4rem 1.1rem calc(var(--tabbar-h) + var(--badge-clearance) + 2.1rem + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
     .view{display:block;animation:view-in .18s ease-out}
     @keyframes view-in{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
     @media (prefers-reduced-motion:reduce){.view{animation:none}html{scroll-behavior:auto}}
@@ -94,21 +98,32 @@
 
     /* ---------- Bottom tab bar ---------- */
     .tabbar{
-      position:fixed;left:0;right:0;bottom:0;z-index:30;
-      display:grid;grid-template-columns:repeat(6,1fr);
-      background:color-mix(in srgb,var(--surface) 94%,transparent);
-      backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
-      border-top:1px solid var(--border);
-      padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+      position:fixed;z-index:30;
+      left:max(.75rem,env(safe-area-inset-left,0px));
+      right:max(.75rem,env(safe-area-inset-right,0px));
+      bottom:calc(var(--badge-clearance) + .75rem + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+      display:grid;grid-template-columns:repeat(5,1fr);gap:.15rem;
+      padding:.3rem;
+      background:color-mix(in srgb,var(--surface) 92%,transparent);
+      backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+      border:1px solid var(--border);border-radius:22px;
+      box-shadow:0 10px 32px rgba(22,33,26,.16),0 2px 8px rgba(22,33,26,.08);
     }
     .tab{
-      min-height:var(--tabbar-h);border:0;background:transparent;color:var(--dim);
-      display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.15rem;
-      font-size:.68rem;font-weight:600;padding:.45rem .05rem;
+      min-height:calc(var(--tabbar-h) - .6rem);border:0;background:transparent;color:var(--dim);
+      display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.18rem;
+      font-size:.72rem;font-weight:600;padding:.4rem .05rem;border-radius:16px;
+      min-width:0;
     }
-    .tab svg{width:1.45rem;height:1.45rem}
-    .tab[aria-current="page"]{color:var(--accent)}
+    .tab span{max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .tab svg{width:1.5rem;height:1.5rem;flex-shrink:0}
+    .tab:active{transform:scale(.96)}
+    .tab[aria-current="page"]{color:var(--accent);background:var(--accent-soft);font-weight:800}
     .tab[aria-current="page"] svg{stroke-width:2.2}
+    /* Phones: five thumb-sized tabs; More stays on the header gear button. */
+    .tab-more{display:none}
+    .icon-btn[aria-current="page"]{color:var(--accent);background:var(--accent-soft);border-color:transparent}
+    @media (prefers-reduced-motion:reduce){.tab:active{transform:none}}
     @media(min-width:900px){
       .app{width:min(100%,58rem);padding-left:13.5rem}
       .tabbar{
@@ -117,6 +132,7 @@
         border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow);
         background:var(--surface);
       }
+      .tab-more{display:flex}
       .tab{min-height:3rem;flex-direction:row;justify-content:flex-start;gap:.7rem;
         font-size:.95rem;padding:.6rem .9rem;border-radius:var(--radius-sm)}
       .tab[aria-current="page"]{background:var(--accent-soft)}
@@ -312,7 +328,7 @@
         <button type="button" data-lang="en" aria-pressed="false">EN</button>
       </div>
       <button class="icon-btn" type="button" data-nav="search" data-i18n-aria="searchAria" aria-label="Search — হিসাব খুঁজো"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20.5 20.5-4.6-4.6"/></svg></button>
-      <button class="icon-btn" type="button" data-nav="more" data-i18n-aria="settingsAria" aria-label="ডেটা, ব্যাকআপ ও সেটিংস"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.8v2.6M12 18.6v2.6M2.8 12h2.6M18.6 12h2.6M5.5 5.5l1.8 1.8M16.7 16.7l1.8 1.8M18.5 5.5l-1.8 1.8M7.3 16.7l-1.8 1.8"/></svg></button>
+      <button class="icon-btn" type="button" data-nav="more" data-i18n-aria="settingsAria" aria-label="ডেটা, ব্যাকআপ ও সেটিংস"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 7h8M17.5 7h3M3.5 17h2M11.5 17h9"/><circle cx="14.5" cy="7" r="2.3"/><circle cx="8.5" cy="17" r="2.3"/></svg></button>
     </div>
   </header>
 
@@ -625,13 +641,20 @@
     <button class="tab" type="button" data-nav="handover"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 8 12 3 3 8v8l9 5 9-5V8Z"/><path d="M3 8l9 5 9-5"/><path d="M12 13v8"/></svg><span data-i18n="tabHandover">কাকে কী</span></button>
     <button class="tab" type="button" data-nav="todo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 6 1.5 1.5L7.5 4.5"/><path d="M11 6h10"/><path d="m3 13 1.5 1.5L7.5 11.5"/><path d="M11 13h10"/><path d="M11 20h10"/><path d="M4.5 20h.01"/></svg><span data-i18n="tabTodo">To-do</span></button>
     <button class="tab" type="button" data-nav="report"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 20V10"/><path d="M10 20V4"/><path d="M16 20v-7"/><path d="M22 20H2"/></svg><span data-i18n="tabReport">রিপোর্ট</span></button>
-    <button class="tab" type="button" data-nav="more"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="5" cy="12" r="1.4" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.4" fill="currentColor" stroke="none"/><circle cx="19" cy="12" r="1.4" fill="currentColor" stroke="none"/></svg><span data-i18n="tabMore">আরও</span></button>
+    <button class="tab tab-more" type="button" data-nav="more"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="5" cy="12" r="1.4" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.4" fill="currentColor" stroke="none"/><circle cx="19" cy="12" r="1.4" fill="currentColor" stroke="none"/></svg><span data-i18n="tabMore">আরও</span></button>
   </nav>
 </div>
 
 <script>
 (function(){
   "use strict";
+
+  /* Netlify pins a "Powered by Netlify" badge bottom-right on its
+     *.netlify.app sites; lift the tab bar clear of it only there,
+     so the GitHub Pages copy keeps the bar at the screen edge. */
+  if(/(^|\.)netlify\.app$/i.test(window.location.hostname)){
+    document.documentElement.classList.add("has-host-badge");
+  }
 
   var STORAGE_KEY = "daily-hishab-github-pages-v1";
   var EXPENSE_CATEGORIES = ["খাবার","যাতায়াত","বাজার","বাসা","মোবাইল ও ইন্টারনেট","চিকিৎসা","পোশাক","সদাকা","অন্যান্য"];
@@ -1735,7 +1758,7 @@
     VIEW_NAMES.forEach(function(key){
       $("view-" + key).hidden = key !== name;
     });
-    document.querySelectorAll(".tab[data-nav]").forEach(function(tab){
+    document.querySelectorAll(".tab[data-nav], .icon-btn[data-nav]").forEach(function(tab){
       if(tab.getAttribute("data-nav") === name) tab.setAttribute("aria-current","page");
       else tab.removeAttribute("aria-current");
     });

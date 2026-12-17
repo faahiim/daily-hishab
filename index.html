@@ -67,6 +67,9 @@
       border:1px solid var(--border);border-radius:50%;background:var(--surface);color:var(--dim);
     }
     .icon-btn svg{width:1.25rem;height:1.25rem}
+    .lang-toggle{display:flex;flex-shrink:0;padding:.2rem;border:1px solid var(--border);border-radius:999px;background:var(--surface)}
+    .lang-toggle button{min-height:2.2rem;border:0;border-radius:999px;background:transparent;color:var(--dim);font-size:.82rem;font-weight:800;padding:.25rem .65rem}
+    .lang-toggle button[aria-pressed="true"]{background:var(--accent);color:var(--on-accent)}
     main{padding:.4rem 1.1rem calc(var(--tabbar-h) + 2.2rem + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
     .view{display:block;animation:view-in .18s ease-out}
     @keyframes view-in{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
@@ -270,25 +273,29 @@
       <h1 id="appTitle">আজকের হিসাব</h1>
     </div>
     <div class="appbar-actions">
-      <button class="icon-btn" type="button" data-nav="search" aria-label="Search — হিসাব খুঁজো"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20.5 20.5-4.6-4.6"/></svg></button>
-      <button class="icon-btn" type="button" data-nav="more" aria-label="ডেটা, ব্যাকআপ ও সেটিংস"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.8v2.6M12 18.6v2.6M2.8 12h2.6M18.6 12h2.6M5.5 5.5l1.8 1.8M16.7 16.7l1.8 1.8M18.5 5.5l-1.8 1.8M7.3 16.7l-1.8 1.8"/></svg></button>
+      <div class="lang-toggle" role="group" aria-label="Language / ভাষা">
+        <button type="button" data-lang="bn" aria-pressed="true">বাং</button>
+        <button type="button" data-lang="en" aria-pressed="false">EN</button>
+      </div>
+      <button class="icon-btn" type="button" data-nav="search" data-i18n-aria="searchAria" aria-label="Search — হিসাব খুঁজো"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20.5 20.5-4.6-4.6"/></svg></button>
+      <button class="icon-btn" type="button" data-nav="more" data-i18n-aria="settingsAria" aria-label="ডেটা, ব্যাকআপ ও সেটিংস"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.8v2.6M12 18.6v2.6M2.8 12h2.6M18.6 12h2.6M5.5 5.5l1.8 1.8M16.7 16.7l1.8 1.8M18.5 5.5l-1.8 1.8M7.3 16.7l-1.8 1.8"/></svg></button>
     </div>
   </header>
 
   <main>
   <!-- ===== হোম ===== -->
-  <section class="view" id="view-home" aria-label="হোম">
+  <section class="view" id="view-home" data-i18n-aria="ariaHome" aria-label="হোম">
     <div class="hero">
-      <p class="hero-label">আজকের ব্যালান্স (income − খরচ)</p>
+      <p class="hero-label" data-i18n="heroLabel">আজকের ব্যালান্স (income − খরচ)</p>
       <p class="hero-value" id="todayBalance">৳০</p>
       <div class="hero-row">
         <div>
-          <p class="stat-label">আজকের income</p>
+          <p class="stat-label" data-i18n="todayIncomeLabel">আজকের income</p>
           <p class="stat-value" id="todayIncome">+৳০</p>
           <p class="hero-note" id="todayIncomeNote"></p>
         </div>
         <div>
-          <p class="stat-label">আজকের খরচ</p>
+          <p class="stat-label" data-i18n="todayExpenseLabel">আজকের খরচ</p>
           <p class="stat-value" id="todayExpense">৳০</p>
           <p class="hero-note" id="todayExpenseNote"></p>
         </div>
@@ -297,90 +304,90 @@
 
     <button class="search-entry" type="button" data-nav="search">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20.5 20.5-4.6-4.6"/></svg>
-      <span>Search করো — খরচ, income, দেনা-পাওনা, কাকে কী দিলে</span>
+      <span data-i18n="searchEntry">Search করো — খরচ, income, দেনা-পাওনা, কাকে কী দিলে</span>
     </button>
 
 <form class="card" id="entryForm">
     <h2 id="entryFormTitle">নতুন খরচ লেখো</h2>
-    <div class="toggle" role="group" aria-label="খরচ না income বেছে নাও">
-      <button type="button" id="kindExpense" aria-pressed="true">খরচ</button>
+    <div class="toggle" role="group" data-i18n-aria="kindGroupAria" aria-label="খরচ না income বেছে নাও">
+      <button type="button" id="kindExpense" aria-pressed="true" data-i18n="kindExpense">খরচ</button>
       <button type="button" id="kindIncome" aria-pressed="false">Income</button>
     </div>
 
-    <label for="entryAmount">কত টাকা?</label>
+    <label for="entryAmount" data-i18n="amountLabel">কত টাকা?</label>
     <div class="amount-row">
       <span class="taka">৳</span>
-      <input class="amount-input" id="entryAmount" aria-label="টাকার পরিমাণ" inputmode="decimal" placeholder="0" autocomplete="off">
+      <input class="amount-input" id="entryAmount" data-i18n-aria="entryAmountAria" aria-label="টাকার পরিমাণ" inputmode="decimal" placeholder="0" autocomplete="off">
     </div>
     <div class="chips" id="entryQuick"></div>
 
     <label id="categoryLabel">কিসে খরচ হলো?</label>
-    <div class="chips" id="categoryChips" role="group" aria-label="ক্যাটাগরি বেছে নাও"></div>
+    <div class="chips" id="categoryChips" role="group" data-i18n-aria="categoryGroupAria" aria-label="ক্যাটাগরি বেছে নাও"></div>
 
     <div class="form-grid note-date">
       <div>
-        <label for="entryNote">নোট (ঐচ্ছিক)</label>
+        <label for="entryNote" data-i18n="noteOptional">নোট (ঐচ্ছিক)</label>
         <input class="text-input" id="entryNote" placeholder="যেমন: রিকশা ভাড়া, দুপুরের খাবার" autocomplete="off">
       </div>
       <div>
-        <label for="entryDate">তারিখ</label>
+        <label for="entryDate" data-i18n="dateLabel">তারিখ</label>
         <input class="text-input" id="entryDate" type="date">
       </div>
     </div>
 
     <p class="error" id="entryError" role="alert" hidden></p>
-    <p class="success" id="entrySuccess" role="status" hidden>সেভ হয়েছে ✓</p>
+    <p class="success" id="entrySuccess" role="status" hidden data-i18n="saved">সেভ হয়েছে ✓</p>
     <div class="actions">
       <button class="primary" id="entrySubmit" type="submit">খরচ যোগ করো</button>
-      <button class="secondary" id="entryCancel" type="button" hidden>বাতিল</button>
+      <button class="secondary" id="entryCancel" type="button" hidden data-i18n="cancel">বাতিল</button>
     </div>
   </form>
 
     <div class="grid2 shortcuts">
       <button class="shortcut" type="button" data-nav="loans">
         <span class="tile-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h13a1 1 0 0 1 1 1v2"/><path d="M3 7v11a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-8a1 1 0 0 0-1-1H5a2 2 0 0 1-2-2Z"/><circle cx="16.5" cy="14.5" r="1" fill="currentColor" stroke="none"/></svg></span>
-        <strong>দেনা-পাওনা</strong>
+        <strong data-i18n="shortcutLoans">দেনা-পাওনা</strong>
         <span id="homeLoanSummary">লোনের হিসাব দেখো</span>
       </button>
       <button class="shortcut" type="button" data-nav="handover">
         <span class="tile-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 8 12 3 3 8v8l9 5 9-5V8Z"/><path d="M3 8l9 5 9-5"/><path d="M12 13v8"/></svg></span>
-        <strong>কাকে কী দিলাম</strong>
+        <strong data-i18n="shortcutHandover">কাকে কী দিলাম</strong>
         <span id="homeHandoverSummary">প্রোডাক্ট, টাকা ও ডকুমেন্টের হিসাব</span>
       </button>
     </div>
   </section>
 
   <!-- ===== দেনা-পাওনা ===== -->
-  <section class="view" id="view-loans" aria-label="দেনা-পাওনার হিসাব" hidden>
+  <section class="view" id="view-loans" data-i18n-aria="ariaLoans" aria-label="দেনা-পাওনার হিসাব" hidden>
     <div class="page-head">
-      <p>লোন দিলে পাওনা, লোন নিলে দেনা — income-খরচের balance-এ এগুলো ঢোকে না।</p>
-      <p class="small accent" id="loanSuccess" role="status" hidden><strong>সেভ হয়েছে ✓</strong></p>
+      <p data-i18n="loansIntro">লোন দিলে পাওনা, লোন নিলে দেনা — income-খরচের balance-এ এগুলো ঢোকে না।</p>
+      <p class="small accent" id="loanSuccess" role="status" hidden><strong data-i18n="saved">সেভ হয়েছে ✓</strong></p>
     </div>
     <div id="loanSummary"></div>
 
-    <button class="add-btn" id="showLoanForm" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg> নতুন দেনা-পাওনা যোগ করো</button>
-    <button class="add-btn alt" id="showReturnForm" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg> আগের পাওনা ফেরত পেলাম (একবারে তোলো)</button>
+    <button class="add-btn" id="showLoanForm" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg> <span data-i18n="addLoanBtn">নতুন দেনা-পাওনা যোগ করো</span></button>
+    <button class="add-btn alt" id="showReturnForm" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg> <span data-i18n="addReturnBtn">আগের পাওনা ফেরত পেলাম (একবারে তোলো)</span></button>
 
     <form class="card" id="loanForm" hidden>
       <h3 id="loanFormTitle">নতুন দেনা-পাওনা</h3>
-      <div class="loan-types" id="loanTypes" role="group" aria-label="দেনা-পাওনার ধরন বেছে নাও"></div>
+      <div class="loan-types" id="loanTypes" role="group" data-i18n-aria="loanTypesAria" aria-label="দেনা-পাওনার ধরন বেছে নাও"></div>
       <p class="small muted" id="loanTypeHelp" style="margin-top:.5rem"></p>
 
-      <label for="loanPerson">কার নামে?</label>
-      <input class="text-input" id="loanPerson" placeholder="যেমন: রহিম, করিম ভাই" list="knownNames" autocomplete="off">
+      <label for="loanPerson" data-i18n="loanPersonLabel">কার নামে?</label>
+      <input class="text-input" id="loanPerson" data-i18n-placeholder="loanPersonPh" placeholder="যেমন: রহিম, করিম ভাই" list="knownNames" autocomplete="off">
       <datalist id="knownNames"></datalist>
 
       <label for="loanAmount" id="loanAmountLabel">কত টাকা?</label>
       <div class="amount-row">
         <span class="taka">৳</span>
-        <input class="amount-input" id="loanAmount" aria-label="লোনের পরিমাণ" inputmode="decimal" placeholder="0" autocomplete="off">
+        <input class="amount-input" id="loanAmount" data-i18n-aria="loanAmountAria" aria-label="লোনের পরিমাণ" inputmode="decimal" placeholder="0" autocomplete="off">
       </div>
       <div class="chips" id="loanQuick"></div>
 
       <div id="returnExtra" hidden>
-        <label for="loanTotalDue">মোট আগের পাওনা কত ছিল? (ঐচ্ছিক)</label>
-        <input class="text-input" id="loanTotalDue" inputmode="decimal" placeholder="আংশিক ফেরত হলে মোট ডিউটা লেখো" autocomplete="off">
-        <p class="small muted" style="margin-top:.35rem">খালি রাখলে ধরে নেওয়া হবে পুরো পাওনাটাই ফেরত পেয়েছো। আংশিক ফেরত হলে মোট ডিউ লিখলে বাকিটা পাওনা হিসেবে থেকে যাবে।</p>
+        <label for="loanTotalDue" data-i18n="totalDueLabel">মোট আগের পাওনা কত ছিল? (ঐচ্ছিক)</label>
+        <input class="text-input" id="loanTotalDue" inputmode="decimal" data-i18n-placeholder="totalDuePh" placeholder="আংশিক ফেরত হলে মোট ডিউটা লেখো" autocomplete="off">
+        <p class="small muted" style="margin-top:.35rem" data-i18n="totalDueHelp">খালি রাখলে ধরে নেওয়া হবে পুরো পাওনাটাই ফেরত পেয়েছো। আংশিক ফেরত হলে মোট ডিউ লিখলে বাকিটা পাওনা হিসেবে থেকে যাবে।</p>
       </div>
 
       <div class="form-grid two">
@@ -394,13 +401,13 @@
         </div>
       </div>
 
-      <label for="loanNote">নোট (ঐচ্ছিক)</label>
-      <input class="text-input" id="loanNote" placeholder="যেমন: দোকানের জন্য, মাস শেষে ফেরত দেবে" autocomplete="off">
+      <label for="loanNote" data-i18n="noteOptional">নোট (ঐচ্ছিক)</label>
+      <input class="text-input" id="loanNote" data-i18n-placeholder="loanNotePh" placeholder="যেমন: দোকানের জন্য, মাস শেষে ফেরত দেবে" autocomplete="off">
 
       <p class="error" id="loanError" role="alert" hidden></p>
       <div class="actions">
         <button class="primary" id="loanSubmit" type="submit">দেনা-পাওনা যোগ করো</button>
-        <button class="secondary" id="loanCancel" type="button">বাতিল</button>
+        <button class="secondary" id="loanCancel" type="button" data-i18n="cancel">বাতিল</button>
       </div>
     </form>
 
@@ -408,18 +415,18 @@
   </section>
 
   <!-- ===== কাকে কী দিলাম ===== -->
-  <section class="view" id="view-handover" aria-label="কাকে কী দিলাম ও ডকুমেন্ট কোথায়" hidden>
+  <section class="view" id="view-handover" data-i18n-aria="ariaHandover" aria-label="কাকে কী দিলাম ও ডকুমেন্ট কোথায়" hidden>
     <div class="page-head">
-      <p>কাকে কোন প্রোডাক্ট, টাকা বা ডকুমেন্ট দিলে, আর কোন ডকুমেন্ট কোথায় রেখেছো।</p>
-      <p class="small accent" id="handoverSuccess" role="status" hidden><strong>সেভ হয়েছে ✓</strong></p>
+      <p data-i18n="handoverIntro">কাকে কোন প্রোডাক্ট, টাকা বা ডকুমেন্ট দিলে, আর কোন ডকুমেন্ট কোথায় রেখেছো।</p>
+      <p class="small accent" id="handoverSuccess" role="status" hidden><strong data-i18n="saved">সেভ হয়েছে ✓</strong></p>
     </div>
     <div id="handoverSummary"></div>
 
-    <button class="add-btn" id="showHandoverForm" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg> কাকে কী দিলাম / কোথায় রাখলাম লেখো</button>
+    <button class="add-btn" id="showHandoverForm" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg> <span data-i18n="addHandoverBtn">কাকে কী দিলাম / কোথায় রাখলাম লেখো</span></button>
 
     <form class="card" id="handoverForm" hidden>
       <h3 id="handoverFormTitle">কাকে কী দিলাম / কোথায় রাখলাম</h3>
-      <div class="loan-types handover-types" id="handoverTypes" role="group" aria-label="কী ধরনের হিসাব বেছে নাও"></div>
+      <div class="loan-types handover-types" id="handoverTypes" role="group" data-i18n-aria="handoverTypesAria" aria-label="কী ধরনের হিসাব বেছে নাও"></div>
       <p class="small muted" id="handoverTypeHelp" style="margin-top:.5rem"></p>
 
       <label for="handoverItem" id="handoverItemLabel">কোন প্রোডাক্টটা দিলে?</label>
@@ -429,7 +436,7 @@
         <label for="handoverAmount" id="handoverAmountLabel">প্রোডাক্টের বাবদ টাকা দিলে কত? (ঐচ্ছিক)</label>
         <div class="amount-row">
           <span class="taka">৳</span>
-          <input class="amount-input" id="handoverAmount" aria-label="টাকার পরিমাণ" inputmode="decimal" placeholder="0" autocomplete="off">
+          <input class="amount-input" id="handoverAmount" data-i18n-aria="entryAmountAria" aria-label="টাকার পরিমাণ" inputmode="decimal" placeholder="0" autocomplete="off">
         </div>
         <div class="chips" id="handoverQuick"></div>
         <p class="small muted" id="handoverAmountHelp" style="margin-top:.35rem"></p>
@@ -445,73 +452,81 @@
           <input class="text-input" id="handoverDate" type="date">
         </div>
         <div id="handoverDueWrap">
-          <label for="handoverDueDate">কবে ফেরত পাবে? (ঐচ্ছিক)</label>
+          <label for="handoverDueDate" data-i18n="handoverDueLabel">কবে ফেরত পাবে? (ঐচ্ছিক)</label>
           <input class="text-input" id="handoverDueDate" type="date">
         </div>
       </div>
 
-      <label for="handoverNote">নোট (ঐচ্ছিক)</label>
-      <input class="text-input" id="handoverNote" placeholder="যেমন: IMEI / সিরিয়াল নম্বর, কেন দিলে" autocomplete="off">
+      <label for="handoverNote" data-i18n="noteOptional">নোট (ঐচ্ছিক)</label>
+      <input class="text-input" id="handoverNote" data-i18n-placeholder="handoverNotePh" placeholder="যেমন: IMEI / সিরিয়াল নম্বর, কেন দিলে" autocomplete="off">
 
       <p class="error" id="handoverError" role="alert" hidden></p>
       <div class="actions">
         <button class="primary" id="handoverSubmit" type="submit">হিসাবটা যোগ করো</button>
-        <button class="secondary" id="handoverCancel" type="button">বাতিল</button>
+        <button class="secondary" id="handoverCancel" type="button" data-i18n="cancel">বাতিল</button>
       </div>
     </form>
 
     <div class="handover-tools" id="handoverTools" hidden>
-      <label class="sr-only" for="handoverSearch">প্রোডাক্ট, টাকা, ডকুমেন্ট, ব্যক্তি বা জায়গা খুঁজো</label>
-      <input class="text-input" id="handoverSearch" placeholder="খুঁজো — প্রোডাক্ট, টাকা, ডকুমেন্ট, কার নাম বা কোন জায়গা" autocomplete="off">
-      <div class="chips" id="handoverFilters" role="group" aria-label="হিসাব ছেঁকে দেখো"></div>
+      <label class="sr-only" for="handoverSearch" data-i18n="handoverSearchAria">প্রোডাক্ট, টাকা, ডকুমেন্ট, ব্যক্তি বা জায়গা খুঁজো</label>
+      <input class="text-input" id="handoverSearch" data-i18n-placeholder="handoverSearchPh" placeholder="খুঁজো — প্রোডাক্ট, টাকা, ডকুমেন্ট, কার নাম বা কোন জায়গা" autocomplete="off">
+      <div class="chips" id="handoverFilters" role="group" data-i18n-aria="handoverFiltersAria" aria-label="হিসাব ছেঁকে দেখো"></div>
     </div>
 
     <div id="handoverList"></div>
   </section>
 
   <!-- ===== Search ===== -->
-  <section class="view" id="view-search" aria-label="Search — সব হিসাব খুঁজো" hidden>
+  <section class="view" id="view-search" data-i18n-aria="ariaSearch" aria-label="Search — সব হিসাব খুঁজো" hidden>
     <div class="page-head">
-      <p>নোট, ক্যাটাগরি, কার নাম, টাকার পরিমাণ বা তারিখ লিখলেই খরচ, income, দেনা-পাওনা আর কাকে-কী-দিলাম — সব হিসাব থেকে খুঁজে দেবে।</p>
+      <p data-i18n="searchIntro">নোট, ক্যাটাগরি, কার নাম, টাকার পরিমাণ বা তারিখ লিখলেই খরচ, income, দেনা-পাওনা আর কাকে-কী-দিলাম — সব হিসাব থেকে খুঁজে দেবে।</p>
     </div>
     <div class="search-box" role="search">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20.5 20.5-4.6-4.6"/></svg>
-      <label class="sr-only" for="searchInput">সব হিসাব খুঁজো</label>
-      <input class="search-input" id="searchInput" type="text" inputmode="search" placeholder="Search করো — যেমন: রিকশা, রহিম, 500, খাবার" autocomplete="off" enterkeyhint="search">
-      <button class="search-clear" id="searchClear" type="button" aria-label="Search মুছে ফেলো" hidden>✕</button>
+      <label class="sr-only" for="searchInput" data-i18n="searchSr">সব হিসাব খুঁজো</label>
+      <input class="search-input" id="searchInput" type="text" inputmode="search" data-i18n-placeholder="searchPh" placeholder="Search করো — যেমন: রিকশা, রহিম, 500, খাবার" autocomplete="off" enterkeyhint="search">
+      <button class="search-clear" id="searchClear" type="button" data-i18n-aria="searchClearAria" aria-label="Search মুছে ফেলো" hidden>✕</button>
     </div>
-    <div class="chips" id="searchFilters" role="group" aria-label="কোন হিসাব খুঁজবে বেছে নাও"></div>
+    <div class="chips" id="searchFilters" role="group" data-i18n-aria="searchFiltersAria" aria-label="কোন হিসাব খুঁজবে বেছে নাও"></div>
     <div id="searchResults" aria-live="polite"></div>
   </section>
 
   <!-- ===== রিপোর্ট ===== -->
-  <section class="view" id="view-report" aria-label="রিপোর্ট ও ইতিহাস" hidden>
+  <section class="view" id="view-report" data-i18n-aria="ariaReport" aria-label="রিপোর্ট ও ইতিহাস" hidden>
     <div class="page-head">
-      <p>এই মাসের মোট হিসাব আর দিন অনুযায়ী সব খরচ ও income।</p>
+      <p data-i18n="reportIntro">এই মাসের মোট হিসাব আর দিন অনুযায়ী সব খরচ ও income।</p>
     </div>
     <div class="section-block" style="margin-top:0">
-    <h2>এই মাসের হিসাব</h2>
+    <h2 data-i18n="monthHeading">এই মাসের হিসাব</h2>
     <div id="monthSummary"></div>
     </div>
     <div class="section-block">
-    <h2>হিসাবের ইতিহাস</h2>
+    <h2 data-i18n="historyHeading">হিসাবের ইতিহাস</h2>
     <div id="history"></div>
     </div>
   </section>
 
   <!-- ===== আরও ===== -->
-  <section class="view" id="view-more" aria-label="ডেটা, ব্যাকআপ ও reminder" hidden>
+  <section class="view" id="view-more" data-i18n-aria="ariaMore" aria-label="ডেটা, ব্যাকআপ ও reminder" hidden>
     <div class="page-head">
-      <p>ব্যাকআপ আর reminder-এর তথ্য।</p>
+      <p data-i18n="moreIntro">ব্যাকআপ আর reminder-এর তথ্য।</p>
     </div>
-  <div class="card" aria-label="ডেটা ও ব্যাকআপ">
-    <h2>ডেটা ও ব্যাকআপ</h2>
+  <div class="card" style="margin-bottom:.9rem">
+    <h2 data-i18n="langHeading">ভাষা / Language</h2>
+    <p class="small muted" style="margin-top:.35rem;line-height:1.65" data-i18n="langText">App-টা বাংলা বা English — যেকোনো ভাষায় ব্যবহার করো। হিসাবের data একই থাকবে।</p>
+    <div class="toggle" role="group" aria-label="Language / ভাষা">
+      <button type="button" data-lang="bn" aria-pressed="true">বাংলা</button>
+      <button type="button" data-lang="en" aria-pressed="false">English</button>
+    </div>
+  </div>
+  <div class="card" data-i18n-aria="backupAria" aria-label="ডেটা ও ব্যাকআপ">
+    <h2 data-i18n="backupHeading">ডেটা ও ব্যাকআপ</h2>
     <p class="small muted" style="margin-top:.35rem;line-height:1.65">
-      GitHub Pages version-এ হিসাব এই ফোন/ব্রাউজারেই সেভ থাকে। ফোন বদলালে বা ব্রাউজারের ডেটা মুছলে হিসাব হারাতে পারে, তাই মাঝে মাঝে ব্যাকআপ ডাউনলোড করে রাখো।
+      <span data-i18n="backupText">GitHub Pages version-এ হিসাব এই ফোন/ব্রাউজারেই সেভ থাকে। ফোন বদলালে বা ব্রাউজারের ডেটা মুছলে হিসাব হারাতে পারে, তাই মাঝে মাঝে ব্যাকআপ ডাউনলোড করে রাখো।</span>
     </p>
     <div class="backup-actions">
-      <button class="small-btn" id="exportBackup" type="button">ব্যাকআপ ডাউনলোড করো</button>
-      <label class="file-label" for="importBackup">ব্যাকআপ ফিরিয়ে আনো</label>
+      <button class="small-btn" id="exportBackup" type="button" data-i18n="exportBtn">ব্যাকআপ ডাউনলোড করো</button>
+      <label class="file-label" for="importBackup" data-i18n="importBtn">ব্যাকআপ ফিরিয়ে আনো</label>
       <input id="importBackup" type="file" accept="application/json,.json">
     </div>
     <div id="importConfirm"></div>
@@ -519,21 +534,21 @@
     <p class="success" id="backupSuccess" role="status" hidden></p>
   </div>
 
-  <div class="card" style="margin-top:.9rem" aria-label="Reminder">
+  <div class="card" style="margin-top:.9rem" data-i18n-aria="reminderAria" aria-label="Reminder">
     <h2>Reminder</h2>
     <p class="small muted" style="margin-top:.35rem;line-height:1.65">
-      প্রতিদিন সকাল ১০টা থেকে রাত ১১টা পর্যন্ত প্রতি ঘণ্টায় Muse-এর agent মনে করিয়ে দেবে — “তোমার খরচের হিসাব লেখো।” GitHub Pages-এর static page নিজে থেকে reminder পাঠাতে পারে না।
+      <span data-i18n="reminderText">প্রতিদিন সকাল ১০টা থেকে রাত ১১টা পর্যন্ত প্রতি ঘণ্টায় Muse-এর agent মনে করিয়ে দেবে — “তোমার খরচের হিসাব লেখো।” GitHub Pages-এর static page নিজে থেকে reminder পাঠাতে পারে না।</span>
     </p>
   </div>
   </section>
   </main>
 
-  <nav class="tabbar" aria-label="অ্যাপের প্রধান মেনু">
-    <button class="tab" type="button" data-nav="home" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M9.5 21v-6h5v6"/></svg><span>হোম</span></button>
-    <button class="tab" type="button" data-nav="loans"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h13a1 1 0 0 1 1 1v2"/><path d="M3 7v11a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-8a1 1 0 0 0-1-1H5a2 2 0 0 1-2-2Z"/><circle cx="16.5" cy="14.5" r="1" fill="currentColor" stroke="none"/></svg><span>দেনা-পাওনা</span></button>
-    <button class="tab" type="button" data-nav="handover"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 8 12 3 3 8v8l9 5 9-5V8Z"/><path d="M3 8l9 5 9-5"/><path d="M12 13v8"/></svg><span>কাকে কী</span></button>
-    <button class="tab" type="button" data-nav="report"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 20V10"/><path d="M10 20V4"/><path d="M16 20v-7"/><path d="M22 20H2"/></svg><span>রিপোর্ট</span></button>
-    <button class="tab" type="button" data-nav="more"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="5" cy="12" r="1.4" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.4" fill="currentColor" stroke="none"/><circle cx="19" cy="12" r="1.4" fill="currentColor" stroke="none"/></svg><span>আরও</span></button>
+  <nav class="tabbar" data-i18n-aria="tabbarAria" aria-label="অ্যাপের প্রধান মেনু">
+    <button class="tab" type="button" data-nav="home" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M9.5 21v-6h5v6"/></svg><span data-i18n="tabHome">হোম</span></button>
+    <button class="tab" type="button" data-nav="loans"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h13a1 1 0 0 1 1 1v2"/><path d="M3 7v11a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-8a1 1 0 0 0-1-1H5a2 2 0 0 1-2-2Z"/><circle cx="16.5" cy="14.5" r="1" fill="currentColor" stroke="none"/></svg><span data-i18n="tabLoans">দেনা-পাওনা</span></button>
+    <button class="tab" type="button" data-nav="handover"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 8 12 3 3 8v8l9 5 9-5V8Z"/><path d="M3 8l9 5 9-5"/><path d="M12 13v8"/></svg><span data-i18n="tabHandover">কাকে কী</span></button>
+    <button class="tab" type="button" data-nav="report"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 20V10"/><path d="M10 20V4"/><path d="M16 20v-7"/><path d="M22 20H2"/></svg><span data-i18n="tabReport">রিপোর্ট</span></button>
+    <button class="tab" type="button" data-nav="more"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="5" cy="12" r="1.4" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.4" fill="currentColor" stroke="none"/><circle cx="19" cy="12" r="1.4" fill="currentColor" stroke="none"/></svg><span data-i18n="tabMore">আরও</span></button>
   </nav>
 </div>
 
@@ -566,8 +581,264 @@
     {key:"document",label:"ডকুমেন্ট"}
   ];
 
+
+  /* ---------- Language: বাংলা / English ---------- */
+  var LANG_KEY = "daily-hishab-lang";
+  function loadLang(){
+    try{ return localStorage.getItem(LANG_KEY) === "en" ? "en" : "bn"; }catch(e){ return "bn"; }
+  }
+  var CATEGORY_EN = {"খাবার":"Food","যাতায়াত":"Transport","বাজার":"Groceries","বাসা":"Home","মোবাইল ও ইন্টারনেট":"Mobile & Internet","চিকিৎসা":"Medical","পোশাক":"Clothing","সদাকা":"Sadaka (charity)","অন্যান্য":"Other","ব্যবসা":"Business","দোকান থেকে":"From shop","বেতন":"Salary"};
+  var LOAN_META_EN = {
+    given:{label:"I lent money",helper:"Money you lent someone — it is not an expense, it is owed to you.",dateLabel:"When did you lend it?",dueLabel:"When will you get it back? (optional)"},
+    taken:{label:"I borrowed money",helper:"Money you borrowed from someone — it is not income, you owe it.",dateLabel:"When did you borrow it?",dueLabel:"When will you repay it? (optional)"},
+    opening_given:{label:"Earlier receivable",helper:"You lent it earlier and still have not got it back — it goes in as a receivable, not today's income.",dateLabel:"When did you lend it? (if known)",dueLabel:"When will you get it back? (optional)"},
+    opening_taken:{label:"Earlier payable",helper:"You borrowed it earlier and still owe it — it goes in as a payable.",dateLabel:"When did you borrow it? (if known)",dueLabel:"When will you repay it? (optional)"},
+    opening_given_returned:{label:"Earlier receivable returned",helper:"An old due came back — the earlier receivable and its return are recorded together. It is not income, so it stays out of the balance.",dateLabel:"When did you get it back?",dueLabel:""}
+  };
+  var HANDOVER_META_EN = {
+    product_given:{label:"Gave a product",helper:"Write down who you gave which product to, today or any other day. If you also gave money for the product, add the amount too. When it comes back, tap “Got it back” and it will show as settled.",itemLabel:"Which product did you give?",itemPlaceholder:"e.g. iPhone 17 Pro Max, JBL Flip 7",toLabel:"Who did you give it to?",toPlaceholder:"e.g. Rahim, Saju at Bali Arcade",dateLabel:"When did you give it?",badge:"Product given",toPrefix:"Given to",openText:"Not returned yet",doneText:"Returned",doneBtn:"Got it back",reopenBtn:"It's out again"},
+    money_given:{label:"Gave money",helper:"Write down who you gave money to and what it was for — for example an advance or a due amount for a product. When it is settled, tap “Settled”.",itemLabel:"What was the money for?",itemPlaceholder:"e.g. For a product, iPhone advance",toLabel:"Who did you give it to?",toPlaceholder:"e.g. Rahim, Saju at Bali Arcade",dateLabel:"When did you give it?",badge:"Money given",toPrefix:"Given to",openText:"Not settled yet",doneText:"Settled",doneBtn:"Settled",reopenBtn:"Still due"},
+    document_given:{label:"Gave a document",helper:"Write down which document you gave to whom or where — you will find it here later when you need it.",itemLabel:"Which document did you give?",itemPlaceholder:"e.g. Trade licence copy, NID card",toLabel:"Who / where did you give it to?",toPlaceholder:"e.g. Accountant, bank, Kohinoor City shop",dateLabel:"When did you give it?",badge:"Document given",toPrefix:"Given to",openText:"Still there",doneText:"Got it back",doneBtn:"Got it back",reopenBtn:"It's there again"},
+    document_kept:{label:"Kept a document",helper:"Write down which document you kept where — no searching around when you need it.",itemLabel:"Which document did you keep?",itemPlaceholder:"e.g. Passport, shop agreement",toLabel:"Where did you keep it?",toPlaceholder:"e.g. Home wardrobe, shop drawer, bank locker",dateLabel:"When did you keep it?",badge:"Document kept",toPrefix:"Kept at",openText:"Still kept there",doneText:"Taken out",doneBtn:"Taken out",reopenBtn:"Kept again"}
+  };
+  var STRINGS = {
+    bn:{
+      searchAria:"Search — হিসাব খুঁজো",settingsAria:"ডেটা, ব্যাকআপ ও সেটিংস",
+      ariaHome:"হোম",ariaLoans:"দেনা-পাওনার হিসাব",ariaHandover:"কাকে কী দিলাম ও ডকুমেন্ট কোথায়",ariaSearch:"Search — সব হিসাব খুঁজো",ariaReport:"রিপোর্ট ও ইতিহাস",ariaMore:"ডেটা, ব্যাকআপ ও reminder",
+      heroLabel:"আজকের ব্যালান্স (income − খরচ)",todayIncomeLabel:"আজকের income",todayExpenseLabel:"আজকের খরচ",
+      searchEntry:"Search করো — খরচ, income, দেনা-পাওনা, কাকে কী দিলে",
+      kindGroupAria:"খরচ না income বেছে নাও",kindExpense:"খরচ",amountLabel:"কত টাকা?",
+      entryAmountAria:"টাকার পরিমাণ",categoryGroupAria:"ক্যাটাগরি বেছে নাও",noteOptional:"নোট (ঐচ্ছিক)",dateLabel:"তারিখ",
+      saved:"সেভ হয়েছে ✓",cancel:"বাতিল",shortcutLoans:"দেনা-পাওনা",shortcutHandover:"কাকে কী দিলাম",
+      loansIntro:"লোন দিলে পাওনা, লোন নিলে দেনা — income-খরচের balance-এ এগুলো ঢোকে না।",
+      addLoanBtn:"নতুন দেনা-পাওনা যোগ করো",addReturnBtn:"আগের পাওনা ফেরত পেলাম (একবারে তোলো)",
+      loanTypesAria:"দেনা-পাওনার ধরন বেছে নাও",loanPersonLabel:"কার নামে?",loanPersonPh:"যেমন: রহিম, করিম ভাই",
+      loanAmountAria:"লোনের পরিমাণ",totalDueLabel:"মোট আগের পাওনা কত ছিল? (ঐচ্ছিক)",totalDuePh:"আংশিক ফেরত হলে মোট ডিউটা লেখো",
+      totalDueHelp:"খালি রাখলে ধরে নেওয়া হবে পুরো পাওনাটাই ফেরত পেয়েছো। আংশিক ফেরত হলে মোট ডিউ লিখলে বাকিটা পাওনা হিসেবে থেকে যাবে।",
+      loanNotePh:"যেমন: দোকানের জন্য, মাস শেষে ফেরত দেবে",
+      handoverIntro:"কাকে কোন প্রোডাক্ট, টাকা বা ডকুমেন্ট দিলে, আর কোন ডকুমেন্ট কোথায় রেখেছো।",
+      addHandoverBtn:"কাকে কী দিলাম / কোথায় রাখলাম লেখো",handoverTypesAria:"কী ধরনের হিসাব বেছে নাও",
+      handoverDueLabel:"কবে ফেরত পাবে? (ঐচ্ছিক)",handoverNotePh:"যেমন: IMEI / সিরিয়াল নম্বর, কেন দিলে",
+      handoverSearchAria:"প্রোডাক্ট, টাকা, ডকুমেন্ট, ব্যক্তি বা জায়গা খুঁজো",
+      handoverSearchPh:"খুঁজো — প্রোডাক্ট, টাকা, ডকুমেন্ট, কার নাম বা কোন জায়গা",handoverFiltersAria:"হিসাব ছেঁকে দেখো",
+      searchIntro:"নোট, ক্যাটাগরি, কার নাম, টাকার পরিমাণ বা তারিখ লিখলেই খরচ, income, দেনা-পাওনা আর কাকে-কী-দিলাম — সব হিসাব থেকে খুঁজে দেবে।",
+      searchSr:"সব হিসাব খুঁজো",searchPh:"Search করো — যেমন: রিকশা, রহিম, 500, খাবার",searchClearAria:"Search মুছে ফেলো",searchFiltersAria:"কোন হিসাব খুঁজবে বেছে নাও",
+      reportIntro:"এই মাসের মোট হিসাব আর দিন অনুযায়ী সব খরচ ও income।",monthHeading:"এই মাসের হিসাব",historyHeading:"হিসাবের ইতিহাস",
+      moreIntro:"ভাষা, ব্যাকআপ আর reminder-এর তথ্য।",langHeading:"ভাষা / Language",
+      langText:"App-টা বাংলা বা English — যেকোনো ভাষায় ব্যবহার করো। হিসাবের data একই থাকবে।",
+      backupAria:"ডেটা ও ব্যাকআপ",backupHeading:"ডেটা ও ব্যাকআপ",
+      backupText:"GitHub Pages version-এ হিসাব এই ফোন/ব্রাউজারেই সেভ থাকে। ফোন বদলালে বা ব্রাউজারের ডেটা মুছলে হিসাব হারাতে পারে, তাই মাঝে মাঝে ব্যাকআপ ডাউনলোড করে রাখো।",
+      exportBtn:"ব্যাকআপ ডাউনলোড করো",importBtn:"ব্যাকআপ ফিরিয়ে আনো",reminderAria:"Reminder",
+      reminderText:"প্রতিদিন সকাল ১০টা থেকে রাত ১১টা পর্যন্ত প্রতি ঘণ্টায় Muse-এর agent মনে করিয়ে দেবে — “তোমার খরচের হিসাব লেখো।” GitHub Pages-এর static page নিজে থেকে reminder পাঠাতে পারে না।",
+      tabbarAria:"অ্যাপের প্রধান মেনু",tabHome:"হোম",tabLoans:"দেনা-পাওনা",tabHandover:"কাকে কী",tabReport:"রিপোর্ট",tabMore:"আরও",
+      titleHome:"আজকের হিসাব",titleLoans:"দেনা-পাওনা",titleHandover:"কাকে কী দিলাম",titleSearch:"Search — খুঁজো",titleReport:"রিপোর্ট",titleMore:"আরও",
+      quickAria:"পরিমাণে {q} টাকা যোগ করো",
+      entryTitleNewExpense:"নতুন খরচ লেখো",entryTitleNewIncome:"নতুন income লেখো",entryTitleEditExpense:"খরচটা ঠিক করো",entryTitleEditIncome:"Income-টা ঠিক করো",
+      categoryLabelExpense:"কিসে খরচ হলো?",categoryLabelIncome:"কোথা থেকে income এলো?",
+      entryNotePhExpense:"যেমন: রিকশা ভাড়া, দুপুরের খাবার",entryNotePhIncome:"যেমন: দোকান থেকে নিলাম",
+      entrySubmitExpense:"খরচ যোগ করো",entrySubmitIncome:"Income যোগ করো",saveChanges:"পরিবর্তন সেভ করো",
+      todayExpenseNote:"আজ {n}টি খরচ লেখা হয়েছে",todayExpenseNone:"আজ এখনো কোনো খরচ লেখা হয়নি — নিচে প্রথমটা লিখে ফেলো।",
+      todayIncomeNote:"{n}টি income লেখা হয়েছে",todayIncomeNone:"আজ income লেখা হয়নি",
+      timesCount:"{n} বার",monthIncome:"মোট income",monthExpense:"মোট খরচ",monthBalance:"ব্যালান্স",
+      monthAvg:"প্রতিদিন গড়ে খরচ {avg} · এই মাসে {days} দিন হিসাব লেখা হয়েছে",
+      expenseByCat:"খরচের ক্যাটাগরি অনুযায়ী (এই মাসে)",incomeBySource:"Income-এর উৎস অনুযায়ী (এই মাসে)",
+      historyEmpty:"এখনো কোনো হিসাব লেখা হয়নি। প্রথম খরচ বা income-টা উপরে লিখলেই এখানে দিন অনুযায়ী হিসাব দেখা যাবে।",
+      today:"আজ",expenseWord:"খরচ",confirmDelete:"সত্যিই মুছে ফেলবে?",yesDelete:"হ্যাঁ, মুছো",noKeep:"না, থাকুক",
+      editBtn:"ঠিক করো",deleteBtn:"মুছো",editAria:"{title} হিসাবটা ঠিক করো",deleteAria:"{title} হিসাবটা মুছে ফেলো",
+      badgeGiven:"পাওনা",badgeTaken:"দেনা",badgeOpeningGiven:"আগের পাওনা",badgeOpeningTaken:"আগের দেনা",
+      loanAmountReturnLabel:"কত টাকা ফেরত পেলে?",loanFormEditTitle:"দেনা-পাওনাটা ঠিক করো",loanFormReturnTitle:"আগের পাওনা ফেরত পেলাম",loanFormNewTitle:"নতুন দেনা-পাওনা",
+      loanSubmitReturn:"আগের পাওনা ফেরত সেভ করো",loanSubmitNew:"দেনা-পাওনা যোগ করো",
+      loansEmpty:"কাউকে লোন দিলে সেটা খরচ না — তোমার <strong>পাওনা</strong>। কারো থেকে লোন নিলে সেটা income না — তোমার <strong>দেনা</strong>। আগের পাওনা আর আগের দেনাও এখানেই তোলো; আগের ডিউ ফেরত পেলে “আগের পাওনা ফেরত পেলাম” দিয়ে একবারেই তোলো। এগুলো income-খরচের balance-এ ঢুকবে না।",
+      receivableLeft:"পাওনা বাকি",payableLeft:"দেনা বাকি",netLabel:"নিট (পাওনা − দেনা)",accountsLeft:"{n}টি হিসাব বাকি",
+      whoOwesHeading:"কার কাছে কত বাকি",receivableWord:"পাওনা",payableWord:"দেনা",
+      loanMetaGiven:"দিয়েছিলে {date}",loanMetaTaken:"নিয়েছিলে {date}",oldRecord:"আগের হিসাব",
+      settled:"শোধ হয়ে গেছে ✓",willReceive:"পাবে — বাকি",mustPay:"দিতে হবে — বাকি",
+      totalWord:"মোট {amt}",returnedGot:"ফেরত পেয়েছো {amt}",returnedGave:"ফেরত দিয়েছো {amt}",
+      dueDateWord:"ফেরতের তারিখ {date}",overdue:" (মেয়াদ পেরিয়ে গেছে)",paymentReturned:"ফেরত {amt} · {date}",
+      yesShort:"হ্যাঁ, মুছো",noShort:"না",
+      payQuestionGiven:"{name} কত টাকা ফেরত দিলো?",payQuestionTaken:"{name}-কে কত টাকা ফেরত দিলে?",
+      payAmountAria:"ফেরতের পরিমাণ",payFull:"পুরোটা {amt}",payNotePh:"যেমন: বিকাশে দিলো",savePayment:"ফেরতের হিসাব সেভ করো",
+      gotBackBtn:"ফেরত পেলাম",gaveBackBtn:"ফেরত দিলাম",
+      loanDeleteConfirm:"সত্যিই মুছে ফেলবে? ফেরতের হিসাবগুলোও মুছে যাবে।",
+      handoverAmountMoney:"কত টাকা দিলে?",handoverAmountProduct:"প্রোডাক্টের বাবদ টাকা দিলে কত? (ঐচ্ছিক)",handoverAmountDoc:"সাথে টাকা দিলে কত? (ঐচ্ছিক)",
+      handoverAmountHelpMoney:"টাকার পরিমাণটা অবশ্যই লিখতে হবে।",handoverAmountHelpOptional:"টাকা না দিয়ে থাকলে খালি রাখো।",
+      handoverFormEditTitle:"হিসাবটা ঠিক করো",handoverFormTitle:"কাকে কী দিলাম / কোথায় রাখলাম",handoverSubmit:"হিসাবটা যোগ করো",
+      handoversEmpty:"আজকে <strong>কাকে কোন প্রোডাক্টটা দিলে</strong>, <strong>কিসের বাবদ কাকে কত টাকা দিলে</strong> (প্রোডাক্টের বাবদ টাকাসহ), <strong>কোন ডকুমেন্ট কাকে/কোথায় দিলে</strong>, আর <strong>কোন ডকুমেন্ট কোথায় রেখেছো</strong> — এখানে লিখে রাখো। পরে “ওটা কোথায়?” মনে পড়লেই search করে পেয়ে যাবে। ফেরত পেলে বা তুলে আনলে সেটাও mark করা যাবে।",
+      handoverTodayStat:"আজকে দিলে / রাখলে",handoverOutStat:"এখনো বাইরে আছে",handoverKeptStat:"রাখা আছে",
+      moneyGivenWith:"সাথে টাকা দেওয়া {amt}",productMoneyDoc:"প্রোডাক্ট / টাকা / ডকুমেন্ট",documentsWord:"ডকুমেন্ট",
+      countItems:"{n}টি",handoverNoResults:"এই খোঁজে কিছু পাওয়া গেল না। অন্য নামে খুঁজে দেখো, নয়তো উপরের ছাঁকনিটা “সব” করে দাও।",
+      filterAll:"সব",filterOpen:"এখনো আছে",filterDone:"ফেরত / তোলা হয়েছে",filterProduct:"প্রোডাক্ট",filterMoney:"টাকা",filterDocument:"ডকুমেন্ট",
+      searchFilterAll:"সব হিসাব",searchFilterEntries:"খরচ ও Income",searchFilterLoans:"দেনা-পাওনা",searchFilterHandovers:"কাকে কী দিলাম",
+      searchEmpty:"এখনো কোনো হিসাব লেখা হয়নি। হোম থেকে প্রথম খরচ বা income-টা লিখলেই এখানে search করে পাওয়া যাবে।",
+      searchNoResults:"“{q}” দিয়ে কিছু পাওয়া গেল না।<br>অন্য নামে বা পরিমাণে খুঁজে দেখো — যেমন শুধু নামটা, ক্যাটাগরিটা, নয়তো টাকার অঙ্কটা (বাংলা বা ইংরেজি, দুইভাবেই চলবে)।",
+      searchFound:"<strong>{n}টি</strong> হিসাব পাওয়া গেছে",searchFoundExpense:" · মিলে যাওয়া খরচ {amt}",searchFoundIncome:" · income +{amt}",
+      searchHintRecent:"উপরে লিখলেই সব হিসাব থেকে খুঁজে দেবে। নিচে সাম্প্রতিক হিসাবগুলো রইল।",
+      searchCountHint:"<strong>{n}টি</strong> হিসাব আছে। উপরে লিখে ছেঁকে নিতে পারো।",
+      groupEntries:"খরচ ও Income",groupRecent:"সাম্প্রতিক হিসাব",groupLoans:"দেনা-পাওনা",groupHandovers:"কাকে কী দিলাম",
+      moreResults:"আরও {n}টি আছে — আরেকটু নির্দিষ্ট করে খুঁজলেই বাকিগুলোও আসবে।",viewBtn:"দেখো",
+      homeLoanSummary:"পাওনা বাকি {r} · দেনা বাকি {p}",homeLoanNone:"কোনো দেনা-পাওনা বাকি নেই",
+      homeHandoverSummary:"{n}টি জিনিস এখনো বাইরে / রাখা আছে",homeHandoverMoney:" · টাকা দেওয়া {amt}",homeHandoverNone:"প্রোডাক্ট, টাকা ও ডকুমেন্টের হিসাব রাখো",
+      errEntryAmount:"টাকার পরিমাণটা ঠিকমতো লেখো — যেমন 150",errDate:"তারিখটা বেছে নাও।",errSaveBrowser:"এই ব্রাউজারে সেভ করা গেল না।",
+      errLoanPerson:"কার নামে হিসাবটা, সেটা লেখো।",errLoanAmount:"টাকার পরিমাণটা ঠিকমতো লেখো — যেমন 5000",
+      errLoanReturnAmount:"কত টাকা ফেরত পেলে, সেটা ঠিকমতো লেখো — যেমন 5000",
+      errLoanDueAfter:"ফেরতের তারিখটা লোনের তারিখের পরে হতে হবে।",
+      errTotalDue:"মোট আগের পাওনাটা ঠিকমতো লেখো, নয়তো খালি রাখো।",errTotalDueLess:"মোট পাওনা ফেরত পাওয়া টাকার চেয়ে কম হতে পারে না।",
+      errLoanPaidMore:"ইতিমধ্যে ফেরত হয়েছে {amt} — মোট টাকা তার কম করা যাবে না।",
+      errHandoverItem:"{label} সেটা লেখো।",errAmountGeneric:"টাকার পরিমাণটা ঠিকমতো লেখো — যেমন 5000",
+      errMoneyAmount:"কত টাকা দিলে, সেটা লেখো — যেমন 5000",errHandoverRecipient:"{label} সেটা লেখো।",
+      errHandoverDueAfter:"ফেরতের তারিখটা দেওয়ার তারিখের পরে হতে হবে।",
+      errPayAmount:"কত টাকা ফেরত হলো, সেটা ঠিকমতো লেখো।",errPayDate:"তারিখটা বেছে নাও।",
+      errPayMore:"বাকি আছে মাত্র {amt} — তার বেশি ফেরত লেখা যাবে না।",
+      backupDownloaded:"ব্যাকআপ ডাউনলোড হয়েছে ✓",backupRestored:"ব্যাকআপ ফিরিয়ে আনা হয়েছে ✓",
+      errBackupFile:"এই ফাইলটা Daily Hishab-এর ব্যাকআপ মনে হচ্ছে না।",errBackupRead:"ফাইলটা পড়া গেল না।",
+      importConfirm:"ব্যাকআপে {e}টি খরচ/income, {l}টি দেনা-পাওনা আর {h}টি কাকে-কী-দিলাম হিসাব আছে। এখনকার হিসাব বদলে এটা বসাবে?",
+      importYes:"হ্যাঁ, বসাও",importNo:"না, থাকুক"
+    },
+    en:{
+      searchAria:"Search your records",settingsAria:"Data, backup and settings",
+      ariaHome:"Home",ariaLoans:"Loans — receivable and payable",ariaHandover:"Who got what, and where documents are",ariaSearch:"Search all records",ariaReport:"Report and history",ariaMore:"Data, backup and reminders",
+      heroLabel:"Today's balance (income − expense)",todayIncomeLabel:"Today's income",todayExpenseLabel:"Today's expense",
+      searchEntry:"Search — expenses, income, loans, who got what",
+      kindGroupAria:"Choose expense or income",kindExpense:"Expense",amountLabel:"How much?",
+      entryAmountAria:"Amount in taka",categoryGroupAria:"Choose a category",noteOptional:"Note (optional)",dateLabel:"Date",
+      saved:"Saved ✓",cancel:"Cancel",shortcutLoans:"Loans",shortcutHandover:"Who got what",
+      loansIntro:"Lent money is a receivable, borrowed money is a payable — neither goes into the income–expense balance.",
+      addLoanBtn:"Add a new loan record",addReturnBtn:"Earlier receivable returned (record in one go)",
+      loanTypesAria:"Choose the loan type",loanPersonLabel:"Whose name?",loanPersonPh:"e.g. Rahim, Karim bhai",
+      loanAmountAria:"Loan amount",totalDueLabel:"How much was owed in total? (optional)",totalDuePh:"If partly returned, write the total due",
+      totalDueHelp:"Leave it empty if the whole amount came back. For a partial return, write the total due and the rest stays as a receivable.",
+      loanNotePh:"e.g. For the shop, will return at month end",
+      handoverIntro:"Who you gave a product, money or document to, and where you kept each document.",
+      addHandoverBtn:"Write who got what / where you kept it",handoverTypesAria:"Choose the record type",
+      handoverDueLabel:"When will you get it back? (optional)",handoverNotePh:"e.g. IMEI / serial number, why you gave it",
+      handoverSearchAria:"Search product, money, document, person or place",
+      handoverSearchPh:"Search — product, money, document, name or place",handoverFiltersAria:"Filter the records",
+      searchIntro:"Type a note, category, name, amount or date and it searches expenses, income, loans and who-got-what records together.",
+      searchSr:"Search all records",searchPh:"Search — e.g. rickshaw, Rahim, 500, food",searchClearAria:"Clear search",searchFiltersAria:"Choose which records to search",
+      reportIntro:"This month's totals and every expense and income, day by day.",monthHeading:"This month",historyHeading:"History",
+      moreIntro:"Language, backup and reminder information.",langHeading:"Language / ভাষা",
+      langText:"Use the app in English or বাংলা — your records stay exactly the same.",
+      backupAria:"Data and backup",backupHeading:"Data & backup",
+      backupText:"In this GitHub Pages version your records are saved in this phone/browser only. Changing phones or clearing browser data can lose them, so download a backup now and then.",
+      exportBtn:"Download backup",importBtn:"Restore backup",reminderAria:"Reminder",
+      reminderText:"Every day from 10am to 11pm, Muse's agent reminds you every hour to write down your expenses. This static GitHub Pages page cannot send reminders by itself.",
+      tabbarAria:"Main menu",tabHome:"Home",tabLoans:"Loans",tabHandover:"Given",tabReport:"Report",tabMore:"More",
+      titleHome:"Today's Hishab",titleLoans:"Loans",titleHandover:"Who got what",titleSearch:"Search",titleReport:"Report",titleMore:"More",
+      quickAria:"Add {q} taka to the amount",
+      entryTitleNewExpense:"Add an expense",entryTitleNewIncome:"Add income",entryTitleEditExpense:"Edit this expense",entryTitleEditIncome:"Edit this income",
+      categoryLabelExpense:"What was it for?",categoryLabelIncome:"Where did the income come from?",
+      entryNotePhExpense:"e.g. Rickshaw fare, lunch",entryNotePhIncome:"e.g. Took from the shop",
+      entrySubmitExpense:"Add expense",entrySubmitIncome:"Add income",saveChanges:"Save changes",
+      todayExpenseNote:"{n} expense(s) written today",todayExpenseNone:"No expense written yet today — add the first one below.",
+      todayIncomeNote:"{n} income entr(ies) written",todayIncomeNone:"No income written today",
+      timesCount:"{n}×",monthIncome:"Total income",monthExpense:"Total expense",monthBalance:"Balance",
+      monthAvg:"Average expense {avg} per day · records written on {days} day(s) this month",
+      expenseByCat:"Expenses by category (this month)",incomeBySource:"Income by source (this month)",
+      historyEmpty:"No records yet. Add your first expense or income above and it will show here, day by day.",
+      today:"Today",expenseWord:"Expense",confirmDelete:"Really delete this?",yesDelete:"Yes, delete",noKeep:"No, keep it",
+      editBtn:"Edit",deleteBtn:"Delete",editAria:"Edit the {title} record",deleteAria:"Delete the {title} record",
+      badgeGiven:"Receivable",badgeTaken:"Payable",badgeOpeningGiven:"Earlier receivable",badgeOpeningTaken:"Earlier payable",
+      loanAmountReturnLabel:"How much came back?",loanFormEditTitle:"Edit this loan record",loanFormReturnTitle:"Earlier receivable returned",loanFormNewTitle:"New loan record",
+      loanSubmitReturn:"Save the returned receivable",loanSubmitNew:"Add loan record",
+      loansEmpty:"Money you lend is not an expense — it is your <strong>receivable</strong>. Money you borrow is not income — it is your <strong>payable</strong>. Add earlier receivables and payables here too; when an old due comes back, record it in one go with “Earlier receivable returned”. None of this enters the income–expense balance.",
+      receivableLeft:"Receivable left",payableLeft:"Payable left",netLabel:"Net (receivable − payable)",accountsLeft:"{n} still open",
+      whoOwesHeading:"Who owes what",receivableWord:"Receivable",payableWord:"Payable",
+      loanMetaGiven:"Given on {date}",loanMetaTaken:"Taken on {date}",oldRecord:"Earlier record",
+      settled:"Settled ✓",willReceive:"You will get — left",mustPay:"You must pay — left",
+      totalWord:"Total {amt}",returnedGot:"Got back {amt}",returnedGave:"Paid back {amt}",
+      dueDateWord:"Return date {date}",overdue:" (overdue)",paymentReturned:"Returned {amt} · {date}",
+      yesShort:"Yes, delete",noShort:"No",
+      payQuestionGiven:"How much did {name} return?",payQuestionTaken:"How much did you repay {name}?",
+      payAmountAria:"Returned amount",payFull:"Full {amt}",payNotePh:"e.g. Paid via bKash",savePayment:"Save this repayment",
+      gotBackBtn:"Got it back",gaveBackBtn:"Paid it back",
+      loanDeleteConfirm:"Really delete this? Its repayment records will be deleted too.",
+      handoverAmountMoney:"How much money did you give?",handoverAmountProduct:"Money given for the product, if any? (optional)",handoverAmountDoc:"Money given with it, if any? (optional)",
+      handoverAmountHelpMoney:"The amount must be written.",handoverAmountHelpOptional:"Leave empty if no money was given.",
+      handoverFormEditTitle:"Edit this record",handoverFormTitle:"Who got what / where you kept it",handoverSubmit:"Add this record",
+      handoversEmpty:"Write down <strong>who you gave which product to</strong> today, <strong>who you gave how much money to and for what</strong> (including money for a product), <strong>which document you gave to whom/where</strong>, and <strong>where you kept each document</strong>. Later, when you wonder “where is that?”, just search here. Returns and taking documents out can be marked too.",
+      handoverTodayStat:"Given / kept today",handoverOutStat:"Still out",handoverKeptStat:"Kept",
+      moneyGivenWith:"Money given with it {amt}",productMoneyDoc:"Product / money / document",documentsWord:"Documents",
+      countItems:"{n}",handoverNoResults:"Nothing matched this search. Try another name, or set the filter above to “All”.",
+      filterAll:"All",filterOpen:"Still pending",filterDone:"Returned / taken out",filterProduct:"Products",filterMoney:"Money",filterDocument:"Documents",
+      searchFilterAll:"All records",searchFilterEntries:"Expenses & income",searchFilterLoans:"Loans",searchFilterHandovers:"Who got what",
+      searchEmpty:"No records yet. Add your first expense or income from Home and it will be searchable here.",
+      searchNoResults:"Nothing found for “{q}”.<br>Try another name or amount — just the name, the category, or the taka figure (Bangla or English digits both work).",
+      searchFound:"<strong>{n}</strong> record(s) found",searchFoundExpense:" · matching expenses {amt}",searchFoundIncome:" · income +{amt}",
+      searchHintRecent:"Type above to search every record. Recent records are below.",
+      searchCountHint:"<strong>{n}</strong> record(s) here. Type above to filter.",
+      groupEntries:"Expenses & income",groupRecent:"Recent records",groupLoans:"Loans",groupHandovers:"Who got what",
+      moreResults:"{n} more — search a little more specifically to see the rest.",viewBtn:"View",
+      homeLoanSummary:"Receivable left {r} · Payable left {p}",homeLoanNone:"No loans outstanding",
+      homeHandoverSummary:"{n} item(s) still out / kept",homeHandoverMoney:" · money given {amt}",homeHandoverNone:"Track products, money and documents",
+      errEntryAmount:"Write the amount properly — e.g. 150",errDate:"Choose the date.",errSaveBrowser:"Could not save in this browser.",
+      errLoanPerson:"Write whose name this record is in.",errLoanAmount:"Write the amount properly — e.g. 5000",
+      errLoanReturnAmount:"Write how much came back, properly — e.g. 5000",
+      errLoanDueAfter:"The return date must be after the loan date.",
+      errTotalDue:"Write the total earlier receivable properly, or leave it empty.",errTotalDueLess:"The total owed cannot be less than the amount returned.",
+      errLoanPaidMore:"{amt} has already been returned — the total cannot be less than that.",
+      errHandoverItem:"Write it: {label}",errAmountGeneric:"Write the amount properly — e.g. 5000",
+      errMoneyAmount:"Write how much money you gave — e.g. 5000",errHandoverRecipient:"Write it: {label}",
+      errHandoverDueAfter:"The return date must be after the date you gave it.",
+      errPayAmount:"Write how much was returned, properly.",errPayDate:"Choose the date.",
+      errPayMore:"Only {amt} is left — you cannot record a bigger return.",
+      backupDownloaded:"Backup downloaded ✓",backupRestored:"Backup restored ✓",
+      errBackupFile:"This file does not look like a Daily Hishab backup.",errBackupRead:"Could not read the file.",
+      importConfirm:"The backup has {e} expense/income, {l} loan and {h} who-got-what record(s). Replace your current records with it?",
+      importYes:"Yes, restore",importNo:"No, keep current"
+    }
+  };
+  function t(key, vars){
+    var text = (STRINGS[ui.lang] && STRINGS[ui.lang][key]) || STRINGS.bn[key] || key;
+    if(vars) Object.keys(vars).forEach(function(k){ text = text.split("{"+k+"}").join(String(vars[k])); });
+    return text;
+  }
+  function catLabel(category){
+    return ui.lang === "en" && CATEGORY_EN[category] ? CATEGORY_EN[category] : category;
+  }
+  function loanMeta(type){ return ui.lang === "en" ? LOAN_META_EN[type] : LOAN_META[type]; }
+  function handoverMeta(type){ return ui.lang === "en" ? HANDOVER_META_EN[type] : HANDOVER_META[type]; }
+  function handoverFilters(){
+    return [
+      {key:"all",label:t("filterAll")},{key:"open",label:t("filterOpen")},{key:"done",label:t("filterDone")},
+      {key:"product_given",label:t("filterProduct")},{key:"money_given",label:t("filterMoney")},{key:"document",label:t("filterDocument")}
+    ];
+  }
+  function searchFilters(){
+    return [
+      {key:"all",label:t("searchFilterAll")},{key:"entries",label:t("searchFilterEntries")},
+      {key:"loans",label:t("searchFilterLoans")},{key:"handovers",label:t("searchFilterHandovers")}
+    ];
+  }
+  function viewTitle(name){
+    var titles = {home:t("titleHome"),loans:t("titleLoans"),handover:t("titleHandover"),search:t("titleSearch"),report:t("titleReport"),more:t("titleMore")};
+    return titles[name] || titles.home;
+  }
+  function applyStaticI18n(){
+    document.documentElement.lang = ui.lang === "en" ? "en" : "bn";
+    document.querySelectorAll("[data-i18n]").forEach(function(el){ el.textContent = t(el.getAttribute("data-i18n")); });
+    document.querySelectorAll("[data-i18n-aria]").forEach(function(el){ el.setAttribute("aria-label", t(el.getAttribute("data-i18n-aria"))); });
+    document.querySelectorAll("[data-i18n-placeholder]").forEach(function(el){ el.setAttribute("placeholder", t(el.getAttribute("data-i18n-placeholder"))); });
+    document.querySelectorAll("[data-lang]").forEach(function(el){
+      el.setAttribute("aria-pressed", String(el.getAttribute("data-lang") === ui.lang));
+    });
+  }
+  function setLang(lang){
+    ui.lang = lang === "en" ? "en" : "bn";
+    try{ localStorage.setItem(LANG_KEY, ui.lang); }catch(e){}
+    applyStaticI18n();
+    renderQuick("entryQuick",[50,100,200,500],"entryAmount");
+    renderQuick("loanQuick",[500,1000,5000,10000],"loanAmount");
+    renderQuick("handoverQuick",[500,1000,5000,10000],"handoverAmount");
+    renderLoanFormMeta();
+    renderHandoverFormMeta();
+    renderAll();
+    $("appTitle").textContent = viewTitle(ui.view);
+  }
+
   var state = loadState();
   var ui = {
+    lang:loadLang(),
+    view:"home",
     kind:"expense",
     category:EXPENSE_CATEGORIES[0],
     editingEntryId:null,
@@ -681,10 +952,10 @@
     return formatTaka(0);
   }
   function banglaDate(key){
-    return new Intl.DateTimeFormat("bn-BD",{weekday:"long",day:"numeric",month:"long",year:"numeric"}).format(new Date(key+"T00:00:00"));
+    return new Intl.DateTimeFormat(ui.lang==="en"?"en-GB":"bn-BD",{weekday:"long",day:"numeric",month:"long",year:"numeric"}).format(new Date(key+"T00:00:00"));
   }
   function banglaDayShort(key){
-    return new Intl.DateTimeFormat("bn-BD",{weekday:"short",day:"numeric",month:"short"}).format(new Date(key+"T00:00:00"));
+    return new Intl.DateTimeFormat(ui.lang==="en"?"en-GB":"bn-BD",{weekday:"short",day:"numeric",month:"short"}).format(new Date(key+"T00:00:00"));
   }
   function parseAmount(value){
     var n = Number(String(value || "").replace(/,/g,""));
@@ -712,13 +983,13 @@
     return loan.isOpening ? "opening_taken" : "taken";
   }
   function loanBadge(loan){
-    if(loan.direction === "given") return loan.isOpening ? "আগের পাওনা" : "পাওনা";
-    return loan.isOpening ? "আগের দেনা" : "দেনা";
+    if(loan.direction === "given") return loan.isOpening ? t("badgeOpeningGiven") : t("badgeGiven");
+    return loan.isOpening ? t("badgeOpeningTaken") : t("badgeTaken");
   }
 
   function renderQuick(containerId, amounts, targetId){
     $(containerId).innerHTML = amounts.map(function(q){
-      return '<button type="button" class="chip quick" data-quick-target="'+targetId+'" data-quick-amount="'+q+'" aria-label="পরিমাণে '+q+' টাকা যোগ করো">+'+q+'</button>';
+      return '<button type="button" class="chip quick" data-quick-target="'+targetId+'" data-quick-amount="'+q+'" aria-label="'+esc(t("quickAria",{q:q}))+'">+'+q+'</button>';
     }).join("");
   }
 
@@ -726,15 +997,15 @@
     var income = ui.kind === "income";
     $("kindExpense").setAttribute("aria-pressed", String(!income));
     $("kindIncome").setAttribute("aria-pressed", String(income));
-    $("entryFormTitle").textContent = ui.editingEntryId ? (income ? "Income-টা ঠিক করো" : "খরচটা ঠিক করো") : (income ? "নতুন income লেখো" : "নতুন খরচ লেখো");
-    $("categoryLabel").textContent = income ? "কোথা থেকে income এলো?" : "কিসে খরচ হলো?";
-    $("entryNote").placeholder = income ? "যেমন: দোকান থেকে নিলাম" : "যেমন: রিকশা ভাড়া, দুপুরের খাবার";
-    $("entrySubmit").textContent = ui.editingEntryId ? "পরিবর্তন সেভ করো" : (income ? "Income যোগ করো" : "খরচ যোগ করো");
+    $("entryFormTitle").textContent = ui.editingEntryId ? t(income ? "entryTitleEditIncome" : "entryTitleEditExpense") : t(income ? "entryTitleNewIncome" : "entryTitleNewExpense");
+    $("categoryLabel").textContent = t(income ? "categoryLabelIncome" : "categoryLabelExpense");
+    $("entryNote").placeholder = t(income ? "entryNotePhIncome" : "entryNotePhExpense");
+    $("entrySubmit").textContent = ui.editingEntryId ? t("saveChanges") : t(income ? "entrySubmitIncome" : "entrySubmitExpense");
     $("entryCancel").hidden = !ui.editingEntryId;
     var cats = income ? INCOME_CATEGORIES : EXPENSE_CATEGORIES;
     if(cats.indexOf(ui.category) === -1) ui.category = cats[0];
     $("categoryChips").innerHTML = cats.map(function(c){
-      return '<button type="button" class="chip" data-category="'+esc(c)+'" aria-pressed="'+String(ui.category===c)+'">'+esc(c)+'</button>';
+      return '<button type="button" class="chip" data-category="'+esc(c)+'" aria-pressed="'+String(ui.category===c)+'">'+esc(catLabel(c))+'</button>';
     }).join("");
   }
 
@@ -755,9 +1026,9 @@
     var expenseTotal = expenses.reduce(function(s,e){return s+e.amountPaisa;},0);
     var incomeTotal = incomes.reduce(function(s,e){return s+e.amountPaisa;},0);
     $("todayExpense").textContent = formatTaka(expenseTotal);
-    $("todayExpenseNote").textContent = expenses.length ? "আজ " + expenses.length + "টি খরচ লেখা হয়েছে" : "আজ এখনো কোনো খরচ লেখা হয়নি — নিচে প্রথমটা লিখে ফেলো।";
+    $("todayExpenseNote").textContent = expenses.length ? t("todayExpenseNote",{n:expenses.length}) : t("todayExpenseNone");
     $("todayIncome").textContent = "+" + formatTaka(incomeTotal);
-    $("todayIncomeNote").textContent = incomes.length ? incomes.length + "টি income লেখা হয়েছে" : "আজ income লেখা হয়নি";
+    $("todayIncomeNote").textContent = incomes.length ? t("todayIncomeNote",{n:incomes.length}) : t("todayIncomeNone");
     var balance = incomeTotal - expenseTotal;
     $("todayBalance").textContent = formatSigned(balance);
     $("todayBalance").style.color = balance < 0 ? "#fca5a5" : "";
@@ -779,7 +1050,7 @@
     return '<div class="card" style="margin-top:1rem"><h3 class="small muted">'+esc(title)+'</h3>' +
       rows.map(function(r){
         var width = max > 0 ? Math.max(4, r.totalPaisa / max * 100) : 0;
-        return '<div class="bar-row"><div class="bar-head"><span><strong>'+esc(r.category)+'</strong> <span class="muted">'+r.count+' বার</span></span><strong class="'+(income?"accent":"")+'">'+(income?"+":"")+formatTaka(r.totalPaisa)+'</strong></div><div class="bar"><div style="width:'+width+'%"></div></div></div>';
+        return '<div class="bar-row"><div class="bar-head"><span><strong>'+esc(catLabel(r.category))+'</strong> <span class="muted">'+esc(t("timesCount",{n:r.count}))+'</span></span><strong class="'+(income?"accent":"")+'">'+(income?"+":"")+formatTaka(r.totalPaisa)+'</strong></div><div class="bar"><div style="width:'+width+'%"></div></div></div>';
       }).join("") + '</div>';
   }
   function renderMonth(){
@@ -794,18 +1065,18 @@
     var avg = Math.round(expense / Math.max(Number(today.slice(8,10)),1));
     $("monthSummary").innerHTML =
       '<div class="grid3" style="margin-top:.75rem">' +
-        '<div class="card stat"><p class="stat-label">মোট income</p><p class="stat-value accent">+'+formatTaka(income)+'</p></div>' +
-        '<div class="card stat"><p class="stat-label">মোট খরচ</p><p class="stat-value">'+formatTaka(expense)+'</p></div>' +
-        '<div class="card stat"><p class="stat-label">ব্যালান্স</p><p class="stat-value '+(balance<0?"warn":"accent")+'">'+formatSigned(balance)+'</p></div>' +
+        '<div class="card stat"><p class="stat-label">'+esc(t("monthIncome"))+'</p><p class="stat-value accent">+'+formatTaka(income)+'</p></div>' +
+        '<div class="card stat"><p class="stat-label">'+esc(t("monthExpense"))+'</p><p class="stat-value">'+formatTaka(expense)+'</p></div>' +
+        '<div class="card stat"><p class="stat-label">'+esc(t("monthBalance"))+'</p><p class="stat-value '+(balance<0?"warn":"accent")+'">'+formatSigned(balance)+'</p></div>' +
       '</div>' +
-      '<p class="small muted" style="margin-top:.55rem">প্রতিদিন গড়ে খরচ '+formatTaka(avg)+' · এই মাসে '+Object.keys(days).length+' দিন হিসাব লেখা হয়েছে</p>' +
-      barsHtml("খরচের ক্যাটাগরি অনুযায়ী (এই মাসে)", categoryTotals("expense",month), false) +
-      barsHtml("Income-এর উৎস অনুযায়ী (এই মাসে)", categoryTotals("income",month), true);
+      '<p class="small muted" style="margin-top:.55rem">'+esc(t("monthAvg",{avg:formatTaka(avg),days:Object.keys(days).length}))+'</p>' +
+      barsHtml(t("expenseByCat"), categoryTotals("expense",month), false) +
+      barsHtml(t("incomeBySource"), categoryTotals("income",month), true);
   }
 
   function renderHistory(){
     if(!state.entries.length){
-      $("history").innerHTML = '<p class="empty">এখনো কোনো হিসাব লেখা হয়নি। প্রথম খরচ বা income-টা উপরে লিখলেই এখানে দিন অনুযায়ী হিসাব দেখা যাবে।</p>';
+      $("history").innerHTML = '<p class="empty">'+esc(t("historyEmpty"))+'</p>';
       return;
     }
     var sorted = state.entries.slice().sort(function(a,b){
@@ -823,19 +1094,19 @@
       var entries = byDay[day];
       var expense = entries.filter(function(e){return e.kind==="expense";}).reduce(function(s,e){return s+e.amountPaisa;},0);
       var income = entries.filter(function(e){return e.kind==="income";}).reduce(function(s,e){return s+e.amountPaisa;},0);
-      var summary = (income>0 ? '<span class="accent">income +'+formatTaka(income)+'</span> · ' : '') + 'খরচ ' + formatTaka(expense);
-      return '<div><div class="day-head"><h3 class="small">'+(day===today?"আজ":esc(banglaDayShort(day)))+'</h3><p class="small muted"><strong>'+summary+'</strong></p></div>' +
+      var summary = (income>0 ? '<span class="accent">income +'+formatTaka(income)+'</span> · ' : '') + esc(t("expenseWord")) + ' ' + formatTaka(expense);
+      return '<div><div class="day-head"><h3 class="small">'+(day===today?esc(t("today")):esc(banglaDayShort(day)))+'</h3><p class="small muted"><strong>'+summary+'</strong></p></div>' +
         '<ul class="list card history-card">' + entries.map(function(e){
-          var title = e.note || e.category;
+          var title = e.note || catLabel(e.category);
           var time = "";
-          try{ time = new Date(e.createdAt).toLocaleTimeString("bn-BD",{hour:"numeric",minute:"2-digit"}); }catch(err){}
-          var meta = (e.kind==="income" ? "Income · " : "") + (e.note ? e.category + " · " : "") + time;
+          try{ time = new Date(e.createdAt).toLocaleTimeString(ui.lang==="en"?"en-GB":"bn-BD",{hour:"numeric",minute:"2-digit"}); }catch(err){}
+          var meta = (e.kind==="income" ? "Income · " : "") + (e.note ? catLabel(e.category) + " · " : "") + time;
           var confirm = ui.confirmDeleteEntryId === e.id ?
-            '<div class="confirm"><span>সত্যিই মুছে ফেলবে?</span><button type="button" class="danger-btn" data-action="confirm-delete-entry" data-id="'+esc(e.id)+'">হ্যাঁ, মুছো</button><button type="button" class="small-btn" data-action="cancel-delete-entry">না, থাকুক</button></div>' : '';
+            '<div class="confirm"><span>'+esc(t("confirmDelete"))+'</span><button type="button" class="danger-btn" data-action="confirm-delete-entry" data-id="'+esc(e.id)+'">'+esc(t("yesDelete"))+'</button><button type="button" class="small-btn" data-action="cancel-delete-entry">'+esc(t("noKeep"))+'</button></div>' : '';
           return '<li class="history-item"><div class="history-main"><div class="history-copy"><p class="history-title">'+esc(title)+'</p><p class="tiny muted">'+esc(meta)+'</p></div>' +
             '<p class="history-amount '+(e.kind==="income"?"accent":"")+'">'+(e.kind==="income"?"+":"")+formatTaka(e.amountPaisa)+'</p>' +
-            '<button type="button" class="small-btn" data-action="edit-entry" data-id="'+esc(e.id)+'" aria-label="'+esc(title)+' হিসাবটা ঠিক করো">ঠিক করো</button>' +
-            '<button type="button" class="small-btn danger-text" data-action="delete-entry" data-id="'+esc(e.id)+'" aria-label="'+esc(title)+' হিসাবটা মুছে ফেলো">মুছো</button></div>'+confirm+'</li>';
+            '<button type="button" class="small-btn" data-action="edit-entry" data-id="'+esc(e.id)+'" aria-label="'+esc(t("editAria",{title:title}))+'">'+esc(t("editBtn"))+'</button>' +
+            '<button type="button" class="small-btn danger-text" data-action="delete-entry" data-id="'+esc(e.id)+'" aria-label="'+esc(t("deleteAria",{title:title}))+'">'+esc(t("deleteBtn"))+'</button></div>'+confirm+'</li>';
         }).join("") + '</ul></div>';
     }).join("");
   }
@@ -851,17 +1122,17 @@
       return !(ui.editingLoanId && type === "opening_given_returned");
     });
     $("loanTypes").innerHTML = types.map(function(type){
-      return '<button type="button"'+(type==="opening_given_returned"?' class="wide"':'')+' data-loan-type="'+type+'" aria-pressed="'+String(ui.loanType===type)+'">'+LOAN_META[type].label+'</button>';
+      return '<button type="button"'+(type==="opening_given_returned"?' class="wide"':'')+' data-loan-type="'+type+'" aria-pressed="'+String(ui.loanType===type)+'">'+esc(loanMeta(type).label)+'</button>';
     }).join("");
-    var meta = LOAN_META[ui.loanType];
+    var meta = loanMeta(ui.loanType);
     $("loanTypeHelp").textContent = meta.helper;
-    $("loanAmountLabel").textContent = isReturnShortcut() ? "কত টাকা ফেরত পেলে?" : "কত টাকা?";
+    $("loanAmountLabel").textContent = isReturnShortcut() ? t("loanAmountReturnLabel") : t("amountLabel");
     $("returnExtra").hidden = !isReturnShortcut();
     $("loanDueWrap").hidden = isReturnShortcut();
     $("loanDateLabel").textContent = meta.dateLabel;
     $("loanDueLabel").textContent = meta.dueLabel;
-    $("loanFormTitle").textContent = ui.editingLoanId ? "দেনা-পাওনাটা ঠিক করো" : (isReturnShortcut() ? "আগের পাওনা ফেরত পেলাম" : "নতুন দেনা-পাওনা");
-    $("loanSubmit").textContent = ui.editingLoanId ? "পরিবর্তন সেভ করো" : (isReturnShortcut() ? "আগের পাওনা ফেরত সেভ করো" : "দেনা-পাওনা যোগ করো");
+    $("loanFormTitle").textContent = ui.editingLoanId ? t("loanFormEditTitle") : (isReturnShortcut() ? t("loanFormReturnTitle") : t("loanFormNewTitle"));
+    $("loanSubmit").textContent = ui.editingLoanId ? t("saveChanges") : (isReturnShortcut() ? t("loanSubmitReturn") : t("loanSubmitNew"));
   }
   function resetLoanForm(){
     ui.editingLoanId = null;
@@ -894,7 +1165,7 @@
     $("knownNames").innerHTML = names.map(function(n){return '<option value="'+esc(n)+'"></option>';}).join("");
 
     if(!state.loans.length){
-      $("loanSummary").innerHTML = '<p class="empty">কাউকে লোন দিলে সেটা খরচ না — তোমার <strong>পাওনা</strong>। কারো থেকে লোন নিলে সেটা income না — তোমার <strong>দেনা</strong>। আগের পাওনা আর আগের দেনাও এখানেই তোলো; আগের ডিউ ফেরত পেলে “আগের পাওনা ফেরত পেলাম” দিয়ে একবারেই তোলো। এগুলো income-খরচের balance-এ ঢুকবে না।</p>';
+      $("loanSummary").innerHTML = '<p class="empty">'+t("loansEmpty")+'</p>';
       $("loanList").innerHTML = "";
       return;
     }
@@ -914,15 +1185,15 @@
     });
     $("loanSummary").innerHTML =
       '<div class="grid3" style="margin-top:.75rem">' +
-        '<div class="card stat"><p class="stat-label">পাওনা বাকি</p><p class="stat-value accent">'+formatTaka(receivable)+'</p><p class="tiny muted">'+receivableCount+'টি হিসাব বাকি</p></div>' +
-        '<div class="card stat"><p class="stat-label">দেনা বাকি</p><p class="stat-value warn">'+formatTaka(payable)+'</p><p class="tiny muted">'+payableCount+'টি হিসাব বাকি</p></div>' +
-        '<div class="card stat"><p class="stat-label">নিট (পাওনা − দেনা)</p><p class="stat-value '+(net<0?"warn":"accent")+'">'+formatSigned(net)+'</p></div>' +
+        '<div class="card stat"><p class="stat-label">'+esc(t("receivableLeft"))+'</p><p class="stat-value accent">'+formatTaka(receivable)+'</p><p class="tiny muted">'+esc(t("accountsLeft",{n:receivableCount}))+'</p></div>' +
+        '<div class="card stat"><p class="stat-label">'+esc(t("payableLeft"))+'</p><p class="stat-value warn">'+formatTaka(payable)+'</p><p class="tiny muted">'+esc(t("accountsLeft",{n:payableCount}))+'</p></div>' +
+        '<div class="card stat"><p class="stat-label">'+esc(t("netLabel"))+'</p><p class="stat-value '+(net<0?"warn":"accent")+'">'+formatSigned(net)+'</p></div>' +
       '</div>' +
-      (personRows.length ? '<div class="card" style="margin-top:1rem"><h3 class="small muted">কার কাছে কত বাকি</h3><ul class="list person-list">' +
+      (personRows.length ? '<div class="card" style="margin-top:1rem"><h3 class="small muted">'+esc(t("whoOwesHeading"))+'</h3><ul class="list person-list">' +
         personRows.map(function(p){
           var parts = [];
-          if(p.receivable>0) parts.push('<span class="accent"><strong>পাওনা '+formatTaka(p.receivable)+'</strong></span>');
-          if(p.payable>0) parts.push('<span class="warn"><strong>দেনা '+formatTaka(p.payable)+'</strong></span>');
+          if(p.receivable>0) parts.push('<span class="accent"><strong>'+esc(t("receivableWord"))+' '+formatTaka(p.receivable)+'</strong></span>');
+          if(p.payable>0) parts.push('<span class="warn"><strong>'+esc(t("payableWord"))+' '+formatTaka(p.payable)+'</strong></span>');
           return '<li><span class="truncate"><strong>'+esc(p.name)+'</strong></span><span>'+parts.join(" · ")+'</span></li>';
         }).join("") + '</ul></div>' : '');
 
@@ -932,37 +1203,37 @@
       var given = loan.direction === "given";
       var overdue = !settled && loan.dueDate && loan.dueDate < today;
       var meta = '<span class="'+(given?"accent":"warn")+'"><strong>'+loanBadge(loan)+'</strong></span>' +
-        (loan.loanDate ? ' · ' + (given ? "দিয়েছিলে " : "নিয়েছিলে ") + esc(banglaDayShort(loan.loanDate)) : ' · আগের হিসাব') +
+        (loan.loanDate ? ' · ' + esc(t(given ? "loanMetaGiven" : "loanMetaTaken",{date:banglaDayShort(loan.loanDate)})) : ' · ' + esc(t("oldRecord"))) +
         (loan.note ? ' · ' + esc(loan.note) : '');
-      var right = settled ? '<p class="accent"><strong>শোধ হয়ে গেছে ✓</strong></p>' :
-        '<strong class="'+(given?"accent":"warn")+'">'+formatTaka(remaining)+'</strong><p class="tiny muted">'+(given?"পাবে — বাকি":"দিতে হবে — বাকি")+'</p>';
-      var detail = 'মোট ' + formatTaka(loan.amountPaisa) +
-        (paid>0 ? ' · ফেরত ' + (given?"পেয়েছো ":"দিয়েছো ") + formatTaka(paid) : '') +
-        (loan.dueDate && !settled ? ' · <span class="'+(overdue?"warn":"")+'">ফেরতের তারিখ '+esc(banglaDayShort(loan.dueDate))+(overdue?" (মেয়াদ পেরিয়ে গেছে)":"")+'</span>' : '');
+      var right = settled ? '<p class="accent"><strong>'+esc(t("settled"))+'</strong></p>' :
+        '<strong class="'+(given?"accent":"warn")+'">'+formatTaka(remaining)+'</strong><p class="tiny muted">'+esc(t(given?"willReceive":"mustPay"))+'</p>';
+      var detail = esc(t("totalWord",{amt:formatTaka(loan.amountPaisa)})) +
+        (paid>0 ? ' · ' + esc(t(given?"returnedGot":"returnedGave",{amt:formatTaka(paid)})) : '') +
+        (loan.dueDate && !settled ? ' · <span class="'+(overdue?"warn":"")+'">'+esc(t("dueDateWord",{date:banglaDayShort(loan.dueDate)}))+(overdue?esc(t("overdue")):"")+'</span>' : '');
       var progress = paid>0 && !settled ? '<div class="progress"><div style="width:'+Math.min(100,paid/loan.amountPaisa*100)+'%"></div></div>' : '';
       var payments = loan.payments.length ? '<ul class="list payments">' + loan.payments.slice().sort(function(a,b){return a.paymentDate.localeCompare(b.paymentDate);}).map(function(p){
         var buttons = ui.confirmDeletePaymentId === p.id ?
-          '<button type="button" class="danger-btn" data-action="confirm-delete-payment" data-loan-id="'+esc(loan.id)+'" data-id="'+esc(p.id)+'">হ্যাঁ, মুছো</button><button type="button" class="small-btn" data-action="cancel-delete-payment">না</button>' :
-          '<button type="button" class="small-btn danger-text" data-action="delete-payment" data-id="'+esc(p.id)+'">মুছো</button>';
-        return '<li><span class="grow">ফেরত '+formatTaka(p.amountPaisa)+' · '+esc(banglaDayShort(p.paymentDate))+(p.note?' · '+esc(p.note):'')+'</span>'+buttons+'</li>';
+          '<button type="button" class="danger-btn" data-action="confirm-delete-payment" data-loan-id="'+esc(loan.id)+'" data-id="'+esc(p.id)+'">'+esc(t("yesShort"))+'</button><button type="button" class="small-btn" data-action="cancel-delete-payment">'+esc(t("noShort"))+'</button>' :
+          '<button type="button" class="small-btn danger-text" data-action="delete-payment" data-id="'+esc(p.id)+'">'+esc(t("deleteBtn"))+'</button>';
+        return '<li><span class="grow">'+esc(t("paymentReturned",{amt:formatTaka(p.amountPaisa),date:banglaDayShort(p.paymentDate)}))+(p.note?' · '+esc(p.note):'')+'</span>'+buttons+'</li>';
       }).join("") + '</ul>' : '';
       var paymentForm = ui.paymentLoanId === loan.id && !settled ?
-        '<div class="payment-box"><label for="payAmount" style="margin-top:0">'+(given ? esc(loan.personName)+' কত টাকা ফেরত দিলো?' : esc(loan.personName)+'-কে কত টাকা ফেরত দিলে?')+'</label>' +
-        '<div class="amount-row"><span class="taka" style="font-size:1.5rem">৳</span><input class="amount-input" id="payAmount" aria-label="ফেরতের পরিমাণ" style="font-size:1.5rem" inputmode="decimal" placeholder="0" autocomplete="off">' +
-        '<button type="button" class="small-btn" data-action="pay-full" data-amount="'+amountText(remaining)+'">পুরোটা '+formatTaka(remaining)+'</button></div>' +
-        '<div class="form-grid two"><div><label for="payDate">তারিখ</label><input class="text-input" id="payDate" type="date" max="'+today+'" value="'+today+'"></div>' +
-        '<div><label for="payNote">নোট (ঐচ্ছিক)</label><input class="text-input" id="payNote" placeholder="যেমন: বিকাশে দিলো" autocomplete="off"></div></div>' +
+        '<div class="payment-box"><label for="payAmount" style="margin-top:0">'+esc(t(given ? "payQuestionGiven" : "payQuestionTaken",{name:loan.personName}))+'</label>' +
+        '<div class="amount-row"><span class="taka" style="font-size:1.5rem">৳</span><input class="amount-input" id="payAmount" aria-label="'+esc(t("payAmountAria"))+'" style="font-size:1.5rem" inputmode="decimal" placeholder="0" autocomplete="off">' +
+        '<button type="button" class="small-btn" data-action="pay-full" data-amount="'+amountText(remaining)+'">'+esc(t("payFull",{amt:formatTaka(remaining)}))+'</button></div>' +
+        '<div class="form-grid two"><div><label for="payDate">'+esc(t("dateLabel"))+'</label><input class="text-input" id="payDate" type="date" max="'+today+'" value="'+today+'"></div>' +
+        '<div><label for="payNote">'+esc(t("noteOptional"))+'</label><input class="text-input" id="payNote" placeholder="'+esc(t("payNotePh"))+'" autocomplete="off"></div></div>' +
         '<p class="error" id="payError" role="alert" hidden></p>' +
-        '<div class="actions"><button type="button" class="primary" data-action="save-payment" data-id="'+esc(loan.id)+'">ফেরতের হিসাব সেভ করো</button>' +
-        '<button type="button" class="secondary" data-action="cancel-payment">বাতিল</button></div></div>' : '';
+        '<div class="actions"><button type="button" class="primary" data-action="save-payment" data-id="'+esc(loan.id)+'">'+esc(t("savePayment"))+'</button>' +
+        '<button type="button" class="secondary" data-action="cancel-payment">'+esc(t("cancel"))+'</button></div></div>' : '';
       var confirm = ui.confirmDeleteLoanId === loan.id ?
-        '<div class="confirm"><span>সত্যিই মুছে ফেলবে? ফেরতের হিসাবগুলোও মুছে যাবে।</span><button type="button" class="danger-btn" data-action="confirm-delete-loan" data-id="'+esc(loan.id)+'">হ্যাঁ, মুছো</button><button type="button" class="small-btn" data-action="cancel-delete-loan">না, থাকুক</button></div>' : '';
+        '<div class="confirm"><span>'+esc(t("loanDeleteConfirm"))+'</span><button type="button" class="danger-btn" data-action="confirm-delete-loan" data-id="'+esc(loan.id)+'">'+esc(t("yesDelete"))+'</button><button type="button" class="small-btn" data-action="cancel-delete-loan">'+esc(t("noKeep"))+'</button></div>' : '';
       return '<li class="card loan-card '+(settled?"settled":"")+'" id="loan-'+esc(loan.id)+'"><div class="loan-top"><div style="min-width:0"><p class="loan-name">'+esc(loan.personName)+'</p><p class="loan-meta">'+meta+'</p></div><div class="remaining">'+right+'</div></div>' +
         '<p class="small muted" style="margin-top:.55rem">'+detail+'</p>'+progress+payments+paymentForm+
         '<div class="actions" style="margin-top:.8rem">' +
-          (!settled ? '<button type="button" class="small-btn primary-small" data-action="open-payment" data-id="'+esc(loan.id)+'">'+(given?"ফেরত পেলাম":"ফেরত দিলাম")+'</button>' : '') +
-          '<button type="button" class="small-btn" data-action="edit-loan" data-id="'+esc(loan.id)+'">ঠিক করো</button>' +
-          '<button type="button" class="small-btn danger-text" data-action="delete-loan" data-id="'+esc(loan.id)+'">মুছো</button>' +
+          (!settled ? '<button type="button" class="small-btn primary-small" data-action="open-payment" data-id="'+esc(loan.id)+'">'+esc(t(given?"gotBackBtn":"gaveBackBtn"))+'</button>' : '') +
+          '<button type="button" class="small-btn" data-action="edit-loan" data-id="'+esc(loan.id)+'">'+esc(t("editBtn"))+'</button>' +
+          '<button type="button" class="small-btn danger-text" data-action="delete-loan" data-id="'+esc(loan.id)+'">'+esc(t("deleteBtn"))+'</button>' +
         '</div>'+confirm+'</li>';
     }).join("") + '</ul>';
   }
@@ -973,9 +1244,9 @@
   }
   function renderHandoverFormMeta(){
     $("handoverTypes").innerHTML = Object.keys(HANDOVER_META).map(function(type){
-      return '<button type="button" data-handover-type="'+type+'" aria-pressed="'+String(ui.handoverType===type)+'">'+HANDOVER_META[type].label+'</button>';
+      return '<button type="button" data-handover-type="'+type+'" aria-pressed="'+String(ui.handoverType===type)+'">'+esc(handoverMeta(type).label)+'</button>';
     }).join("");
-    var meta = HANDOVER_META[ui.handoverType];
+    var meta = handoverMeta(ui.handoverType);
     $("handoverTypeHelp").textContent = meta.helper;
     $("handoverItemLabel").textContent = meta.itemLabel;
     $("handoverItem").placeholder = meta.itemPlaceholder;
@@ -984,11 +1255,11 @@
     $("handoverDateLabel").textContent = meta.dateLabel;
     $("handoverDueWrap").hidden = ui.handoverType === "document_kept";
     $("handoverAmountWrap").hidden = ui.handoverType === "document_kept";
-    $("handoverAmountLabel").textContent = ui.handoverType === "money_given" ? "কত টাকা দিলে?" :
-      ui.handoverType === "product_given" ? "প্রোডাক্টের বাবদ টাকা দিলে কত? (ঐচ্ছিক)" : "সাথে টাকা দিলে কত? (ঐচ্ছিক)";
-    $("handoverAmountHelp").textContent = ui.handoverType === "money_given" ? "টাকার পরিমাণটা অবশ্যই লিখতে হবে।" : "টাকা না দিয়ে থাকলে খালি রাখো।";
-    $("handoverFormTitle").textContent = ui.editingHandoverId ? "হিসাবটা ঠিক করো" : "কাকে কী দিলাম / কোথায় রাখলাম";
-    $("handoverSubmit").textContent = ui.editingHandoverId ? "পরিবর্তন সেভ করো" : "হিসাবটা যোগ করো";
+    $("handoverAmountLabel").textContent = ui.handoverType === "money_given" ? t("handoverAmountMoney") :
+      ui.handoverType === "product_given" ? t("handoverAmountProduct") : t("handoverAmountDoc");
+    $("handoverAmountHelp").textContent = ui.handoverType === "money_given" ? t("handoverAmountHelpMoney") : t("handoverAmountHelpOptional");
+    $("handoverFormTitle").textContent = ui.editingHandoverId ? t("handoverFormEditTitle") : t("handoverFormTitle");
+    $("handoverSubmit").textContent = ui.editingHandoverId ? t("saveChanges") : t("handoverSubmit");
   }
   function resetHandoverForm(){
     ui.editingHandoverId = null;
@@ -1009,7 +1280,7 @@
     $("knownRecipients").innerHTML = names.map(function(n){return '<option value="'+esc(n)+'"></option>';}).join("");
 
     if(!state.handovers.length){
-      $("handoverSummary").innerHTML = '<p class="empty">আজকে <strong>কাকে কোন প্রোডাক্টটা দিলে</strong>, <strong>কিসের বাবদ কাকে কত টাকা দিলে</strong> (প্রোডাক্টের বাবদ টাকাসহ), <strong>কোন ডকুমেন্ট কাকে/কোথায় দিলে</strong>, আর <strong>কোন ডকুমেন্ট কোথায় রেখেছো</strong> — এখানে লিখে রাখো। পরে “ওটা কোথায়?” মনে পড়লেই search করে পেয়ে যাবে। ফেরত পেলে বা তুলে আনলে সেটাও mark করা যাবে।</p>';
+      $("handoverSummary").innerHTML = '<p class="empty">'+t("handoversEmpty")+'</p>';
       $("handoverTools").hidden = true;
       $("handoverList").innerHTML = "";
       return;
@@ -1022,14 +1293,14 @@
     var openAmount = state.handovers.filter(function(h){return !h.done && h.amountPaisa;}).reduce(function(s,h){return s+h.amountPaisa;},0);
     $("handoverSummary").innerHTML =
       '<div class="grid3" style="margin-top:.75rem">' +
-        '<div class="card stat"><p class="stat-label">আজকে দিলে / রাখলে</p><p class="stat-value accent">'+todayCount+'টি</p></div>' +
-        '<div class="card stat"><p class="stat-label">এখনো বাইরে আছে</p><p class="stat-value">'+outCount+'টি</p><p class="tiny muted">'+(openAmount>0 ? 'সাথে টাকা দেওয়া '+formatTaka(openAmount) : 'প্রোডাক্ট / টাকা / ডকুমেন্ট')+'</p></div>' +
-        '<div class="card stat"><p class="stat-label">রাখা আছে</p><p class="stat-value">'+keptCount+'টি</p><p class="tiny muted">ডকুমেন্ট</p></div>' +
+        '<div class="card stat"><p class="stat-label">'+esc(t("handoverTodayStat"))+'</p><p class="stat-value accent">'+esc(t("countItems",{n:todayCount}))+'</p></div>' +
+        '<div class="card stat"><p class="stat-label">'+esc(t("handoverOutStat"))+'</p><p class="stat-value">'+esc(t("countItems",{n:outCount}))+'</p><p class="tiny muted">'+(openAmount>0 ? esc(t("moneyGivenWith",{amt:formatTaka(openAmount)})) : esc(t("productMoneyDoc")))+'</p></div>' +
+        '<div class="card stat"><p class="stat-label">'+esc(t("handoverKeptStat"))+'</p><p class="stat-value">'+esc(t("countItems",{n:keptCount}))+'</p><p class="tiny muted">'+esc(t("documentsWord"))+'</p></div>' +
       '</div>';
 
     $("handoverTools").hidden = false;
-    $("handoverFilters").innerHTML = HANDOVER_FILTERS.map(function(f){
-      return '<button type="button" class="chip" data-handover-filter="'+f.key+'" aria-pressed="'+String(ui.handoverFilter===f.key)+'">'+f.label+'</button>';
+    $("handoverFilters").innerHTML = handoverFilters().map(function(f){
+      return '<button type="button" class="chip" data-handover-filter="'+f.key+'" aria-pressed="'+String(ui.handoverFilter===f.key)+'">'+esc(f.label)+'</button>';
     }).join("");
 
     var query = ui.handoverSearch.trim().toLowerCase();
@@ -1040,7 +1311,7 @@
       if(ui.handoverFilter === "money_given" && h.type !== "money_given") return false;
       if(ui.handoverFilter === "document" && h.type !== "document_given" && h.type !== "document_kept") return false;
       if(query){
-        var haystack = (h.item + " " + h.recipient + " " + h.note + " " + HANDOVER_META[h.type].badge + " " + (h.amountPaisa ? formatTaka(h.amountPaisa) + " " + amountText(h.amountPaisa) + " টাকা" : "")).toLowerCase();
+        var haystack = (h.item + " " + h.recipient + " " + h.note + " " + HANDOVER_META[h.type].badge + " " + HANDOVER_META_EN[h.type].label + " " + HANDOVER_META_EN[h.type].badge + " " + (h.amountPaisa ? formatTaka(h.amountPaisa) + " " + amountText(h.amountPaisa) + " টাকা taka" : "")).toLowerCase();
         if(haystack.indexOf(query) === -1) return false;
       }
       return true;
@@ -1051,28 +1322,28 @@
     });
 
     if(!rows.length){
-      $("handoverList").innerHTML = '<p class="small muted" style="margin-top:1rem;line-height:1.65">এই খোঁজে কিছু পাওয়া গেল না। অন্য নামে খুঁজে দেখো, নয়তো উপরের ছাঁকনিটা “সব” করে দাও।</p>';
+      $("handoverList").innerHTML = '<p class="small muted" style="margin-top:1rem;line-height:1.65">'+esc(t("handoverNoResults"))+'</p>';
       return;
     }
 
     $("handoverList").innerHTML = '<ul class="list loan-list">' + rows.map(function(h){
-      var meta = HANDOVER_META[h.type];
+      var meta = handoverMeta(h.type);
       var overdue = !h.done && h.dueDate && h.dueDate < today;
       var status = h.done ?
         '<span class="tag done-tag">'+meta.doneText+(h.doneDate ? ' · ' + esc(banglaDayShort(h.doneDate)) : '')+' ✓</span>' :
         '<span class="tag">'+meta.openText+'</span>';
       var detail = meta.toPrefix + ': <strong>' + esc(h.recipient) + '</strong> · ' +
-        (h.handoverDate === today ? 'আজকে' : esc(banglaDayShort(h.handoverDate))) +
-        (h.dueDate && !h.done ? ' · <span class="'+(overdue?"warn":"")+'">ফেরতের তারিখ '+esc(banglaDayShort(h.dueDate))+(overdue?" (মেয়াদ পেরিয়ে গেছে)":"")+'</span>' : '') +
+        (h.handoverDate === today ? esc(t("today")) : esc(banglaDayShort(h.handoverDate))) +
+        (h.dueDate && !h.done ? ' · <span class="'+(overdue?"warn":"")+'">'+esc(t("dueDateWord",{date:banglaDayShort(h.dueDate)}))+(overdue?esc(t("overdue")):"")+'</span>' : '') +
         (h.note ? ' · ' + esc(h.note) : '');
       var confirm = ui.confirmDeleteHandoverId === h.id ?
-        '<div class="confirm"><span>সত্যিই মুছে ফেলবে?</span><button type="button" class="danger-btn" data-action="confirm-delete-handover" data-id="'+esc(h.id)+'">হ্যাঁ, মুছো</button><button type="button" class="small-btn" data-action="cancel-delete-handover">না, থাকুক</button></div>' : '';
+        '<div class="confirm"><span>'+esc(t("confirmDelete"))+'</span><button type="button" class="danger-btn" data-action="confirm-delete-handover" data-id="'+esc(h.id)+'">'+esc(t("yesDelete"))+'</button><button type="button" class="small-btn" data-action="cancel-delete-handover">'+esc(t("noKeep"))+'</button></div>' : '';
       return '<li class="card loan-card '+(h.done?"settled":"")+'" id="handover-'+esc(h.id)+'"><div class="loan-top"><div style="min-width:0"><p class="loan-name">'+esc(h.item)+'</p><p class="loan-meta"><span class="accent"><strong>'+meta.badge+'</strong></span></p></div><div class="remaining">'+status+(h.amountPaisa ? '<strong class="amount-line accent">'+formatTaka(h.amountPaisa)+'</strong>' : '')+'</div></div>' +
         '<p class="small muted" style="margin-top:.55rem">'+detail+'</p>' +
         '<div class="actions" style="margin-top:.8rem">' +
           '<button type="button" class="small-btn'+(h.done?"":" primary-small")+'" data-action="toggle-handover-done" data-id="'+esc(h.id)+'">'+(h.done ? meta.reopenBtn : meta.doneBtn)+'</button>' +
-          '<button type="button" class="small-btn" data-action="edit-handover" data-id="'+esc(h.id)+'">ঠিক করো</button>' +
-          '<button type="button" class="small-btn danger-text" data-action="delete-handover" data-id="'+esc(h.id)+'">মুছো</button>' +
+          '<button type="button" class="small-btn" data-action="edit-handover" data-id="'+esc(h.id)+'">'+esc(t("editBtn"))+'</button>' +
+          '<button type="button" class="small-btn danger-text" data-action="delete-handover" data-id="'+esc(h.id)+'">'+esc(t("deleteBtn"))+'</button>' +
         '</div>'+confirm+'</li>';
     }).join("") + '</ul>';
   }
@@ -1104,7 +1375,7 @@
     }).join("");
   }
   function entryHaystack(e){
-    return [e.note,e.category,e.kind === "income" ? "income আয়" : "খরচ",
+    return [e.note,e.category,CATEGORY_EN[e.category] || "",e.kind === "income" ? "income আয়" : "খরচ expense",
       amountText(e.amountPaisa),formatTaka(e.amountPaisa),
       e.expenseDate,banglaDayShort(e.expenseDate),banglaDate(e.expenseDate)].join(" ");
   }
@@ -1113,7 +1384,7 @@
       return p.note + " " + amountText(p.amountPaisa) + " " + p.paymentDate;
     }).join(" ");
     return [loan.personName,loan.note,loanBadge(loan),
-      loan.direction === "given" ? "পাওনা লোন দিলাম" : "দেনা লোন নিলাম",
+      loan.direction === "given" ? "পাওনা লোন দিলাম receivable lent loan" : "দেনা লোন নিলাম payable borrowed loan",
       amountText(loan.amountPaisa),formatTaka(loan.amountPaisa),
       amountText(loanRemaining(loan)),formatTaka(loanRemaining(loan)),
       loan.loanDate || "",loan.dueDate || "",
@@ -1121,45 +1392,45 @@
       loan.dueDate ? banglaDayShort(loan.dueDate) : "",payments].join(" ");
   }
   function handoverHaystack(h){
-    return [h.item,h.recipient,h.note,HANDOVER_META[h.type].badge,HANDOVER_META[h.type].label,
+    return [h.item,h.recipient,h.note,HANDOVER_META[h.type].badge,HANDOVER_META[h.type].label,HANDOVER_META_EN[h.type].badge,HANDOVER_META_EN[h.type].label,
       h.amountPaisa ? amountText(h.amountPaisa) + " " + formatTaka(h.amountPaisa) : "",
       h.handoverDate,banglaDayShort(h.handoverDate),h.dueDate || "",
-      h.done ? "ফেরত শোধ তোলা হয়েছে" : "এখনো আছে বাইরে"].join(" ");
+      h.done ? "ফেরত শোধ তোলা হয়েছে returned settled" : "এখনো আছে বাইরে pending out"].join(" ");
   }
   function searchEntryRow(e, query){
-    var title = e.note || e.category;
-    var meta = (e.kind === "income" ? "Income · " : "খরচ · ") +
-      (e.note ? e.category + " · " : "") + banglaDayShort(e.expenseDate);
+    var title = e.note || catLabel(e.category);
+    var meta = (e.kind === "income" ? "Income · " : t("expenseWord") + " · ") +
+      (e.note ? catLabel(e.category) + " · " : "") + banglaDayShort(e.expenseDate);
     var confirm = ui.confirmDeleteEntryId === e.id ?
-      '<div class="confirm"><span>সত্যিই মুছে ফেলবে?</span><button type="button" class="danger-btn" data-action="confirm-delete-entry" data-id="'+esc(e.id)+'">হ্যাঁ, মুছো</button><button type="button" class="small-btn" data-action="cancel-delete-entry">না, থাকুক</button></div>' : '';
+      '<div class="confirm"><span>'+esc(t("confirmDelete"))+'</span><button type="button" class="danger-btn" data-action="confirm-delete-entry" data-id="'+esc(e.id)+'">'+esc(t("yesDelete"))+'</button><button type="button" class="small-btn" data-action="cancel-delete-entry">'+esc(t("noKeep"))+'</button></div>' : '';
     return '<li class="history-item"><div class="history-main"><div class="history-copy"><p class="history-title">'+highlightText(title,query)+'</p><p class="tiny muted">'+highlightText(meta,query)+'</p></div>' +
       '<p class="history-amount '+(e.kind==="income"?"accent":"")+'">'+(e.kind==="income"?"+":"")+formatTaka(e.amountPaisa)+'</p>' +
-      '<button type="button" class="small-btn" data-action="edit-entry" data-id="'+esc(e.id)+'" aria-label="'+esc(title)+' হিসাবটা ঠিক করো">ঠিক করো</button>' +
-      '<button type="button" class="small-btn danger-text" data-action="delete-entry" data-id="'+esc(e.id)+'" aria-label="'+esc(title)+' হিসাবটা মুছে ফেলো">মুছো</button></div>'+confirm+'</li>';
+      '<button type="button" class="small-btn" data-action="edit-entry" data-id="'+esc(e.id)+'" aria-label="'+esc(t("editAria",{title:title}))+'">'+esc(t("editBtn"))+'</button>' +
+      '<button type="button" class="small-btn danger-text" data-action="delete-entry" data-id="'+esc(e.id)+'" aria-label="'+esc(t("deleteAria",{title:title}))+'">'+esc(t("deleteBtn"))+'</button></div>'+confirm+'</li>';
   }
   function searchLoanRow(loan, query){
     var remaining = loanRemaining(loan), settled = remaining <= 0;
     var given = loan.direction === "given";
     var meta = loanBadge(loan) +
-      (loan.loanDate ? " · " + banglaDayShort(loan.loanDate) : " · আগের হিসাব") +
+      (loan.loanDate ? " · " + banglaDayShort(loan.loanDate) : " · " + t("oldRecord")) +
       (loan.note ? " · " + loan.note : "") +
-      (settled ? " · শোধ হয়ে গেছে ✓" : "");
+      (settled ? " · " + t("settled") : "");
     return '<li class="history-item"><div class="history-main"><div class="history-copy"><p class="history-title">'+highlightText(loan.personName,query)+'</p><p class="tiny muted">'+highlightText(meta,query)+'</p></div>' +
       '<p class="history-amount '+(given?"accent":"warn")+'">'+formatTaka(settled ? loan.amountPaisa : remaining)+'</p>' +
-      '<button type="button" class="small-btn" data-action="goto-loan" data-id="'+esc(loan.id)+'">দেখো</button></div></li>';
+      '<button type="button" class="small-btn" data-action="goto-loan" data-id="'+esc(loan.id)+'">'+esc(t("viewBtn"))+'</button></div></li>';
   }
   function searchHandoverRow(h, query){
-    var meta = HANDOVER_META[h.type];
+    var meta = handoverMeta(h.type);
     var detail = meta.badge + " · " + meta.toPrefix + ": " + h.recipient + " · " +
       banglaDayShort(h.handoverDate) + (h.done ? " · " + meta.doneText + " ✓" : " · " + meta.openText) +
       (h.note ? " · " + h.note : "");
     return '<li class="history-item"><div class="history-main"><div class="history-copy"><p class="history-title">'+highlightText(h.item,query)+'</p><p class="tiny muted">'+highlightText(detail,query)+'</p></div>' +
       (h.amountPaisa ? '<p class="history-amount accent">'+formatTaka(h.amountPaisa)+'</p>' : '') +
-      '<button type="button" class="small-btn" data-action="goto-handover" data-id="'+esc(h.id)+'">দেখো</button></div></li>';
+      '<button type="button" class="small-btn" data-action="goto-handover" data-id="'+esc(h.id)+'">'+esc(t("viewBtn"))+'</button></div></li>';
   }
   function renderSearch(){
-    $("searchFilters").innerHTML = SEARCH_FILTERS.map(function(f){
-      return '<button type="button" class="chip" data-search-filter="'+f.key+'" aria-pressed="'+String(ui.searchFilter===f.key)+'">'+f.label+'</button>';
+    $("searchFilters").innerHTML = searchFilters().map(function(f){
+      return '<button type="button" class="chip" data-search-filter="'+f.key+'" aria-pressed="'+String(ui.searchFilter===f.key)+'">'+esc(f.label)+'</button>';
     }).join("");
     $("searchClear").hidden = !ui.searchQuery;
 
@@ -1168,7 +1439,7 @@
     var filter = ui.searchFilter;
     var totalRecords = state.entries.length + state.loans.length + state.handovers.length;
     if(!totalRecords){
-      $("searchResults").innerHTML = '<p class="empty">এখনো কোনো হিসাব লেখা হয়নি। হোম থেকে প্রথম খরচ বা income-টা লিখলেই এখানে search করে পাওয়া যাবে।</p>';
+      $("searchResults").innerHTML = '<p class="empty">'+esc(t("searchEmpty"))+'</p>';
       return;
     }
 
@@ -1201,50 +1472,45 @@
     var html = "";
     if(tokens.length){
       if(!found){
-        $("searchResults").innerHTML = '<p class="empty">“'+esc(query)+'” দিয়ে কিছু পাওয়া গেল না।<br>অন্য নামে বা পরিমাণে খুঁজে দেখো — যেমন শুধু নামটা, ক্যাটাগরিটা, নয়তো টাকার অঙ্কটা (বাংলা বা ইংরেজি, দুইভাবেই চলবে)।</p>';
+        $("searchResults").innerHTML = '<p class="empty">'+t("searchNoResults",{q:esc(query)})+'</p>';
         return;
       }
       var expenseTotal = entryRows.filter(function(e){return e.kind==="expense";}).reduce(function(s,e){return s+e.amountPaisa;},0);
       var incomeTotal = entryRows.filter(function(e){return e.kind==="income";}).reduce(function(s,e){return s+e.amountPaisa;},0);
-      html += '<p class="search-result-count"><strong>'+found+'টি</strong> হিসাব পাওয়া গেছে' +
-        (entryRows.length ? ' · মিলে যাওয়া খরচ '+formatTaka(expenseTotal) + (incomeTotal ? ' · income +'+formatTaka(incomeTotal) : '') : '') + '</p>';
+      html += '<p class="search-result-count">'+t("searchFound",{n:found}) +
+        (entryRows.length ? esc(t("searchFoundExpense",{amt:formatTaka(expenseTotal)})) + (incomeTotal ? esc(t("searchFoundIncome",{amt:formatTaka(incomeTotal)})) : '') : '') + '</p>';
     } else if(filter === "all"){
-      html += '<p class="search-result-count">উপরে লিখলেই সব হিসাব থেকে খুঁজে দেবে। নিচে সাম্প্রতিক হিসাবগুলো রইল।</p>';
+      html += '<p class="search-result-count">'+esc(t("searchHintRecent"))+'</p>';
     } else {
-      html += '<p class="search-result-count"><strong>'+found+'টি</strong> হিসাব আছে। উপরে লিখে ছেঁকে নিতে পারো।</p>';
+      html += '<p class="search-result-count">'+t("searchCountHint",{n:found})+'</p>';
     }
 
     var cap = 50;
     function group(title, rows, rowFn){
       if(!rows.length) return "";
       var shown = rows.slice(0,cap);
-      return '<div class="search-group-head"><h3>'+title+'</h3><p class="small muted">'+rows.length+'টি</p></div>' +
+      return '<div class="search-group-head"><h3>'+esc(title)+'</h3><p class="small muted">'+esc(t("countItems",{n:rows.length}))+'</p></div>' +
         '<ul class="list card history-card">' + shown.map(function(row){ return rowFn(row,query); }).join("") + '</ul>' +
-        (rows.length > cap ? '<p class="small muted" style="margin-top:.5rem">আরও '+(rows.length-cap)+'টি আছে — আরেকটু নির্দিষ্ট করে খুঁজলেই বাকিগুলোও আসবে।</p>' : '');
+        (rows.length > cap ? '<p class="small muted" style="margin-top:.5rem">'+esc(t("moreResults",{n:rows.length-cap}))+'</p>' : '');
     }
-    html += group(tokens.length || filter !== "all" ? "খরচ ও Income" : "সাম্প্রতিক হিসাব", entryRows, searchEntryRow);
-    html += group("দেনা-পাওনা", loanRows, searchLoanRow);
-    html += group("কাকে কী দিলাম", handoverRows, searchHandoverRow);
+    html += group(tokens.length || filter !== "all" ? t("groupEntries") : t("groupRecent"), entryRows, searchEntryRow);
+    html += group(t("groupLoans"), loanRows, searchLoanRow);
+    html += group(t("groupHandovers"), handoverRows, searchHandoverRow);
     $("searchResults").innerHTML = html;
   }
 
-  var SEARCH_FILTERS = [
-    {key:"all",label:"সব হিসাব"},
-    {key:"entries",label:"খরচ ও Income"},
-    {key:"loans",label:"দেনা-পাওনা"},
-    {key:"handovers",label:"কাকে কী দিলাম"}
-  ];
-  var VIEW_TITLES = {home:"আজকের হিসাব",loans:"দেনা-পাওনা",handover:"কাকে কী দিলাম",search:"Search — খুঁজো",report:"রিপোর্ট",more:"আরও"};
+  var VIEW_NAMES = ["home","loans","handover","search","report","more"];
   function switchView(name){
-    if(!VIEW_TITLES[name]) name = "home";
-    Object.keys(VIEW_TITLES).forEach(function(key){
+    if(VIEW_NAMES.indexOf(name) === -1) name = "home";
+    ui.view = name;
+    VIEW_NAMES.forEach(function(key){
       $("view-" + key).hidden = key !== name;
     });
     document.querySelectorAll(".tab[data-nav]").forEach(function(tab){
       if(tab.getAttribute("data-nav") === name) tab.setAttribute("aria-current","page");
       else tab.removeAttribute("aria-current");
     });
-    $("appTitle").textContent = VIEW_TITLES[name];
+    $("appTitle").textContent = viewTitle(name);
     window.scrollTo({top:0,behavior:"auto"});
     if(name === "search"){
       window.setTimeout(function(){ $("searchInput").focus(); },60);
@@ -1258,13 +1524,13 @@
       if(l.direction === "given") receivable += rem; else payable += rem;
     });
     $("homeLoanSummary").textContent = (receivable || payable)
-      ? "পাওনা বাকি " + formatTaka(receivable) + " · দেনা বাকি " + formatTaka(payable)
-      : "কোনো দেনা-পাওনা বাকি নেই";
+      ? t("homeLoanSummary",{r:formatTaka(receivable),p:formatTaka(payable)})
+      : t("homeLoanNone");
     var open = state.handovers.filter(function(h){return !h.done;}).length;
     var openAmount = state.handovers.filter(function(h){return !h.done && h.amountPaisa;}).reduce(function(s,h){return s+h.amountPaisa;},0);
     $("homeHandoverSummary").textContent = open
-      ? open + "টি জিনিস এখনো বাইরে / রাখা আছে" + (openAmount > 0 ? " · টাকা দেওয়া " + formatTaka(openAmount) : "")
-      : "প্রোডাক্ট, টাকা ও ডকুমেন্টের হিসাব রাখো";
+      ? t("homeHandoverSummary",{n:open}) + (openAmount > 0 ? t("homeHandoverMoney",{amt:formatTaka(openAmount)}) : "")
+      : t("homeHandoverNone");
   }
 
   function renderAll(){
@@ -1297,9 +1563,11 @@
   $("loanDate").max = todayKey();
   $("handoverDate").value = todayKey();
   $("handoverDate").max = todayKey();
+  applyStaticI18n();
   renderLoanFormMeta();
   renderHandoverFormMeta();
   renderAll();
+  $("appTitle").textContent = viewTitle(ui.view);
 
   document.addEventListener("click",function(event){
     var quick = event.target.closest("[data-quick-target]");
@@ -1338,6 +1606,8 @@
       renderSearch();
       return;
     }
+    var langBtn = event.target.closest("[data-lang]");
+    if(langBtn){ setLang(langBtn.getAttribute("data-lang")); return; }
     var navBtn = event.target.closest("[data-nav]");
     if(navBtn){ switchView(navBtn.getAttribute("data-nav")); return; }
     var btn = event.target.closest("[data-action]");
@@ -1391,10 +1661,10 @@
       var loan = state.loans.find(function(l){return l.id===id;});
       if(!loan) return;
       var amount = parseAmount($("payAmount").value);
-      if(amount === null){ showError("payError","কত টাকা ফেরত হলো, সেটা ঠিকমতো লেখো।"); return; }
-      if(!$("payDate").value){ showError("payError","তারিখটা বেছে নাও।"); return; }
+      if(amount === null){ showError("payError",t("errPayAmount")); return; }
+      if(!$("payDate").value){ showError("payError",t("errPayDate")); return; }
       var remaining = loanRemaining(loan);
-      if(amount > remaining){ showError("payError","বাকি আছে মাত্র " + formatTaka(remaining) + " — তার বেশি ফেরত লেখা যাবে না।"); return; }
+      if(amount > remaining){ showError("payError",t("errPayMore",{amt:formatTaka(remaining)})); return; }
       loan.payments.push({id:uid(),amountPaisa:amount,paymentDate:$("payDate").value,note:$("payNote").value.trim(),createdAt:new Date().toISOString()});
       ui.paymentLoanId = null;
       saveState(); renderAll(); flash("loanSuccess");
@@ -1476,8 +1746,8 @@
   $("entryForm").addEventListener("submit",function(event){
     event.preventDefault();
     var amount = parseAmount($("entryAmount").value);
-    if(amount === null){ showError("entryError","টাকার পরিমাণটা ঠিকমতো লেখো — যেমন 150"); return; }
-    if(!$("entryDate").value){ showError("entryError","তারিখটা বেছে নাও।"); return; }
+    if(amount === null){ showError("entryError",t("errEntryAmount")); return; }
+    if(!$("entryDate").value){ showError("entryError",t("errDate")); return; }
     var payload = {
       kind:ui.kind, amountPaisa:amount, category:ui.category,
       note:$("entryNote").value.trim(), expenseDate:$("entryDate").value
@@ -1488,7 +1758,7 @@
     } else {
       state.entries.push(Object.assign({id:uid(),createdAt:new Date().toISOString()},payload));
     }
-    if(!saveState()){ showError("entryError","এই ব্রাউজারে সেভ করা গেল না।"); return; }
+    if(!saveState()){ showError("entryError",t("errSaveBrowser")); return; }
     resetEntryForm();
     renderAll();
     flash("entrySuccess");
@@ -1519,17 +1789,17 @@
     var amount = parseAmount($("loanAmount").value);
     var isOpening = ui.loanType.indexOf("opening") === 0;
     var shortcut = isReturnShortcut() && !ui.editingLoanId;
-    if(!person){ showError("loanError","কার নামে হিসাবটা, সেটা লেখো।"); return; }
-    if(amount === null){ showError("loanError", shortcut ? "কত টাকা ফেরত পেলে, সেটা ঠিকমতো লেখো — যেমন 5000" : "টাকার পরিমাণটা ঠিকমতো লেখো — যেমন 5000"); return; }
-    if((!isOpening || shortcut) && !$("loanDate").value){ showError("loanError","তারিখটা বেছে নাও।"); return; }
+    if(!person){ showError("loanError",t("errLoanPerson")); return; }
+    if(amount === null){ showError("loanError", t(shortcut ? "errLoanReturnAmount" : "errLoanAmount")); return; }
+    if((!isOpening || shortcut) && !$("loanDate").value){ showError("loanError",t("errDate")); return; }
     if(!shortcut && $("loanDate").value && $("loanDueDate").value && $("loanDueDate").value < $("loanDate").value){
-      showError("loanError","ফেরতের তারিখটা লোনের তারিখের পরে হতে হবে।"); return;
+      showError("loanError",t("errLoanDueAfter")); return;
     }
     var totalDue = amount;
     if(shortcut && $("loanTotalDue").value.trim()){
       totalDue = parseAmount($("loanTotalDue").value);
-      if(totalDue === null){ showError("loanError","মোট আগের পাওনাটা ঠিকমতো লেখো, নয়তো খালি রাখো।"); return; }
-      if(totalDue < amount){ showError("loanError","মোট পাওনা ফেরত পাওয়া টাকার চেয়ে কম হতে পারে না।"); return; }
+      if(totalDue === null){ showError("loanError",t("errTotalDue")); return; }
+      if(totalDue < amount){ showError("loanError",t("errTotalDueLess")); return; }
     }
     var payload = {
       personName:person,
@@ -1543,7 +1813,7 @@
     if(ui.editingLoanId){
       var existing = state.loans.find(function(l){return l.id===ui.editingLoanId;});
       if(existing && amount < loanPaid(existing)){
-        showError("loanError","ইতিমধ্যে ফেরত হয়েছে " + formatTaka(loanPaid(existing)) + " — মোট টাকা তার কম করা যাবে না।");
+        showError("loanError",t("errLoanPaidMore",{amt:formatTaka(loanPaid(existing))}));
         return;
       }
       if(existing) Object.assign(existing,payload);
@@ -1551,7 +1821,7 @@
       var payments = shortcut ? [{id:uid(),amountPaisa:amount,paymentDate:$("loanDate").value,note:"",createdAt:new Date().toISOString()}] : [];
       state.loans.push(Object.assign({id:uid(),createdAt:new Date().toISOString(),payments:payments},payload));
     }
-    if(!saveState()){ showError("loanError","এই ব্রাউজারে সেভ করা গেল না।"); return; }
+    if(!saveState()){ showError("loanError",t("errSaveBrowser")); return; }
     resetLoanForm();
     setLoanFormOpen(false);
     renderAll();
@@ -1585,20 +1855,20 @@
 
   $("handoverForm").addEventListener("submit",function(event){
     event.preventDefault();
-    var meta = HANDOVER_META[ui.handoverType];
+    var meta = handoverMeta(ui.handoverType);
     var item = $("handoverItem").value.trim();
     var recipient = $("handoverTo").value.trim();
-    if(!item){ showError("handoverError", meta.itemLabel + " সেটা লেখো।"); return; }
+    if(!item){ showError("handoverError", t("errHandoverItem",{label:meta.itemLabel})); return; }
     var amount = null;
     if(ui.handoverType !== "document_kept" && $("handoverAmount").value.trim()){
       amount = parseAmount($("handoverAmount").value);
-      if(amount === null){ showError("handoverError","টাকার পরিমাণটা ঠিকমতো লেখো — যেমন 5000"); return; }
+      if(amount === null){ showError("handoverError",t("errAmountGeneric")); return; }
     }
-    if(ui.handoverType === "money_given" && amount === null){ showError("handoverError","কত টাকা দিলে, সেটা লেখো — যেমন 5000"); return; }
-    if(!recipient){ showError("handoverError", meta.toLabel + " সেটা লেখো।"); return; }
-    if(!$("handoverDate").value){ showError("handoverError","তারিখটা বেছে নাও।"); return; }
+    if(ui.handoverType === "money_given" && amount === null){ showError("handoverError",t("errMoneyAmount")); return; }
+    if(!recipient){ showError("handoverError", t("errHandoverRecipient",{label:meta.toLabel})); return; }
+    if(!$("handoverDate").value){ showError("handoverError",t("errDate")); return; }
     if(ui.handoverType !== "document_kept" && $("handoverDueDate").value && $("handoverDueDate").value < $("handoverDate").value){
-      showError("handoverError","ফেরতের তারিখটা দেওয়ার তারিখের পরে হতে হবে।"); return;
+      showError("handoverError",t("errHandoverDueAfter")); return;
     }
     var payload = {
       type:ui.handoverType, item:item, recipient:recipient, amountPaisa:amount,
@@ -1612,7 +1882,7 @@
     } else {
       state.handovers.push(Object.assign({id:uid(),done:false,doneDate:null,createdAt:new Date().toISOString()},payload));
     }
-    if(!saveState()){ showError("handoverError","এই ব্রাউজারে সেভ করা গেল না।"); return; }
+    if(!saveState()){ showError("handoverError",t("errSaveBrowser")); return; }
     resetHandoverForm();
     setHandoverFormOpen(false);
     renderAll();
@@ -1630,7 +1900,7 @@
     a.click();
     a.remove();
     window.setTimeout(function(){ URL.revokeObjectURL(url); },1000);
-    $("backupSuccess").textContent = "ব্যাকআপ ডাউনলোড হয়েছে ✓";
+    $("backupSuccess").textContent = t("backupDownloaded");
     flash("backupSuccess");
   });
 
@@ -1646,9 +1916,9 @@
         var imported = cleanState(parsed && parsed.data ? parsed.data : parsed);
         ui.pendingImport = imported;
         $("importConfirm").innerHTML =
-          '<div class="confirm"><span>ব্যাকআপে '+imported.entries.length+'টি খরচ/income, '+imported.loans.length+'টি দেনা-পাওনা আর '+imported.handovers.length+'টি কাকে-কী-দিলাম হিসাব আছে। এখনকার হিসাব বদলে এটা বসাবে?</span>' +
-          '<button type="button" class="danger-btn" id="confirmImport">হ্যাঁ, বসাও</button>' +
-          '<button type="button" class="small-btn" id="cancelImport">না, থাকুক</button></div>';
+          '<div class="confirm"><span>'+esc(t("importConfirm",{e:imported.entries.length,l:imported.loans.length,h:imported.handovers.length}))+'</span>' +
+          '<button type="button" class="danger-btn" id="confirmImport">'+esc(t("importYes"))+'</button>' +
+          '<button type="button" class="small-btn" id="cancelImport">'+esc(t("importNo"))+'</button></div>';
         $("confirmImport").addEventListener("click",function(){
           state = ui.pendingImport;
           ui.pendingImport = null;
@@ -1658,7 +1928,7 @@
           ui.handoverFilter = "all"; ui.handoverSearch = ""; $("handoverSearch").value = "";
           ui.searchFilter = "all"; ui.searchQuery = ""; $("searchInput").value = "";
           saveState(); renderAll();
-          $("backupSuccess").textContent = "ব্যাকআপ ফিরিয়ে আনা হয়েছে ✓";
+          $("backupSuccess").textContent = t("backupRestored");
           flash("backupSuccess");
         });
         $("cancelImport").addEventListener("click",function(){
@@ -1666,10 +1936,10 @@
           $("importConfirm").innerHTML = "";
         });
       }catch(e){
-        showError("backupError","এই ফাইলটা Daily Hishab-এর ব্যাকআপ মনে হচ্ছে না।");
+        showError("backupError",t("errBackupFile"));
       }
     };
-    reader.onerror = function(){ showError("backupError","ফাইলটা পড়া গেল না।"); };
+    reader.onerror = function(){ showError("backupError",t("errBackupRead")); };
     reader.readAsText(file);
   });
 })();
